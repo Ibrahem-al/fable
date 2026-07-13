@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Canvas: Fable Documentation</title>
+  <meta name="description" content="Fable's infinite canvas: text, file, link and group cards, connections, colors, and the open JSON Canvas file format.">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#17171f">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add("js");
+      try {
+        var t = localStorage.getItem("fable-theme");
+        d.setAttribute("data-theme",
+          (t === "light" || t === "dark") ? t :
+          (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"));
+      } catch (e) { d.setAttribute("data-theme", "dark"); }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="../index.html" aria-label="Fable home">
+        <img src="../assets/logo.svg" alt="" width="30" height="30">
+        <span class="wordmark">Fable</span>
+        <span class="chip chip-mono" style="margin-left:2px">Docs</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../index.html#features">Features</a>
+        <a href="../index.html#compatibility">Compatibility</a>
+        <a href="../index.html#philosophy">Philosophy</a>
+        <a href="index.html" aria-current="page">Docs</a>
+      </nav>
+      <div class="nav-right">
+        <button class="icon-btn theme-toggle" data-theme-toggle type="button" aria-pressed="true" aria-label="Switch to light theme">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <a class="btn btn-primary nav-cta-desktop" href="../downloads.html">Download</a>
+        <button class="icon-btn nav-toggle" data-nav-toggle type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="../index.html#features">Features</a>
+      <a href="../index.html#compatibility">Compatibility</a>
+      <a href="../index.html#philosophy">Philosophy</a>
+      <a href="index.html">Docs</a>
+      <hr>
+      <a class="btn btn-primary btn-block" href="../downloads.html">Download for Windows</a>
+    </div>
+  </header>
+
+  <div class="docs-shell" id="main">
+    <aside class="docs-sidebar" aria-label="Documentation navigation">
+      <div class="docs-search" role="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="search" class="docs-search-input" placeholder="Search the docs" aria-label="Search the documentation" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="docs-search-listbox" aria-autocomplete="list">
+        <span class="kbd" aria-hidden="true">/</span>
+        <div class="docs-search-results" id="docs-search-listbox" role="listbox" hidden></div>
+      </div>
+      <nav class="docs-nav">
+        <div class="docs-group">
+          <div class="grp-title">Getting Started</div>
+          <a href="index.html">Get started</a>
+          <a href="introduction.html">Introduction to Fable</a>
+          <a href="create-open-vault.html">Create or open a vault</a>
+          <a href="interface-tour.html">Tour of the interface</a>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Writing &amp; Formatting</div>
+          <a href="files-folders-attachments.html">Files, folders &amp; attachments</a>
+          <a href="editing-reading-modes.html">Editing &amp; reading modes</a>
+          <a href="basic-formatting.html">Basic formatting syntax</a>
+          <a href="advanced-syntax.html">Advanced syntax</a>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Linking &amp; Organizing</div>
+          <a href="internal-links-embeds.html">Internal links &amp; embeds</a>
+          <a href="backlinks-outgoing.html">Backlinks &amp; outgoing links</a>
+          <a href="tags.html">Tags</a>
+          <a href="properties.html">Properties (frontmatter)</a>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Finding &amp; Navigating</div>
+          <a href="search.html">Search</a>
+          <a href="quick-switcher-command-palette.html">Quick switcher &amp; palette</a>
+          <a href="panes-tabs-workspaces.html">Panes, tabs &amp; workspaces</a>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Views &amp; Visualization</div>
+          <a href="graph-view.html">Graph view</a>
+          <a href="canvas.html" aria-current="page">Canvas</a>
+          <span class="soon-item">Bases <span class="chip-soon">Soon</span></span>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Capture Workflows</div>
+          <a href="daily-notes-templates.html">Daily notes &amp; templates</a>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Customization</div>
+          <a href="appearance-themes-css.html">Appearance, themes &amp; CSS</a>
+          <a href="hotkeys.html">Hotkeys</a>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Plugins &amp; Extensibility</div>
+          <a href="core-plugins.html">Core plugins</a>
+          <span class="soon-item">Community plugins &amp; security <span class="chip-soon">Soon</span></span>
+          <span class="soon-item">Developer reference <span class="chip-soon">Soon</span></span>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Services &amp; Platforms</div>
+          <span class="soon-item">Sync, Publish &amp; mobile <span class="chip-soon">Soon</span></span>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Reference</div>
+          <a href="keyboard-shortcuts.html">Keyboard shortcuts</a>
+          <a href="file-format-reference.html">File format reference</a>
+          <span class="soon-item">Obsidian URI <span class="chip-soon">Soon</span></span>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="docs-content">
+      <article class="docs-article">
+<div class="breadcrumb"><a href="index.html">Docs</a> / Views &amp; Visualization</div>
+<h1>Canvas</h1>
+<p class="doc-lead">Canvas is an infinite board for thinking spatially: lay out notes, images, and free-floating text cards, then connect them with labeled arrows. Each canvas is a plain <code>.canvas</code> file in the open JSON Canvas format, saved right in your vault.</p>
+
+<h2 id="creating">Creating a canvas</h2>
+<ul class="bullets">
+  <li>Run <b>Canvas: Create new canvas</b> from the command palette.</li>
+  <li>Right-click a folder in the File explorer and choose <b>New canvas</b>.</li>
+  <li>Click the <b>Create new canvas</b> icon in the ribbon.</li>
+</ul>
+<p>Canvases are ordinary vault files, so they are indexed, searchable, linkable, and can even be embedded in a note with <code>![[My board.canvas]]</code>.</p>
+
+<h2 id="cards">The four kinds of card</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Card</th><th>What it is</th><th>How to add it</th></tr></thead>
+  <tbody>
+    <tr><td><b>Text card</b></td><td>Free Markdown that lives only on the canvas</td><td>Double-click empty canvas</td></tr>
+    <tr><td><b>File card</b></td><td>A live view of a vault file: a note, image, audio, video or PDF</td><td>Drag a note in from the File explorer</td></tr>
+    <tr><td><b>Web card</b></td><td>An embedded web page</td><td>Right-click, <b>Add web page</b>, paste a URL</td></tr>
+    <tr><td><b>Group</b></td><td>A labeled container that moves its contents together</td><td>Select cards, right-click, <b>Create group</b></td></tr>
+  </tbody>
+</table>
+</div>
+<ul class="bullets">
+  <li>Text cards render Markdown fully, including links and embeds.</li>
+  <li>Double-click a text card to edit it in place; press <kbd>Escape</kbd> to stop. A file card opens its underlying note when double-clicked.</li>
+  <li>Dragging a folder in adds a card for each file inside it.</li>
+  <li>Text-only cards do not create backlinks or graph edges until you convert them to files.</li>
+</ul>
+
+<h2 id="connections">Connections</h2>
+<p>Hover a card's edge until a connection point appears, then drag to another card to draw an edge. Edges can carry:</p>
+<ul class="bullets">
+  <li><b>Direction:</b> an arrowhead at either end, both, or none. By default the arrow points at the target.</li>
+  <li><b>A label:</b> double-click the line and type.</li>
+  <li><b>A color</b>, from the same palette as cards.</li>
+</ul>
+<p>Drag an endpoint off a card to disconnect it, or onto a different card to reattach. Dragging a new edge into empty space creates a fresh card at the loose end, a fast way to grow a diagram outward.</p>
+
+<h2 id="colors">Colors</h2>
+<p>Select any card, group or edge and choose <b>Set color</b> from the floating toolbar: six presets (red, orange, yellow, green, cyan, purple) plus a custom picker for any hex color.</p>
+
+<h2 id="canvas-hotkeys">Canvas shortcuts</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Action</th><th>Input</th></tr></thead>
+  <tbody>
+    <tr><td>Select</td><td>Click; drag a box over empty canvas for marquee; <kbd>Shift</kbd> + click to add or remove</td></tr>
+    <tr><td>Select all</td><td><kbd>Ctrl</kbd> <kbd>A</kbd></td></tr>
+    <tr><td>Move / constrain to axis</td><td>Drag / <kbd>Shift</kbd> + drag</td></tr>
+    <tr><td>Duplicate</td><td><kbd>Alt</kbd> + drag</td></tr>
+    <tr><td>Resize / keep aspect ratio</td><td>Drag an edge or corner / <kbd>Shift</kbd> + drag</td></tr>
+    <tr><td>Disable snapping</td><td>Hold <kbd>Space</kbd> while dragging</td></tr>
+    <tr><td>Pan</td><td><kbd>Space</kbd> + drag, middle-mouse drag, or scroll (<kbd>Shift</kbd> + scroll for horizontal)</td></tr>
+    <tr><td>Zoom</td><td><kbd>Ctrl</kbd> + scroll</td></tr>
+    <tr><td>Zoom to fit everything</td><td><kbd>Shift</kbd> <kbd>1</kbd></td></tr>
+    <tr><td>Zoom to selection</td><td><kbd>Shift</kbd> <kbd>2</kbd></td></tr>
+    <tr><td>Delete</td><td><kbd>Backspace</kbd> or <kbd>Delete</kbd></td></tr>
+  </tbody>
+</table>
+</div>
+<p class="table-note">The <b>?</b> icon in the corner of any canvas shows this list in the app.</p>
+
+<h2 id="format">The .canvas format</h2>
+<p>A canvas file is plain, diff-friendly JSON following the open JSON Canvas specification: a <code>nodes</code> array and an <code>edges</code> array.</p>
+<div class="code-block">
+<pre><code>{
+  "nodes": [
+    { "id": "a1", "type": "text", "x": -260, "y": -120,
+      "width": 250, "height": 120, "color": "4",
+      "text": "# Project idea\nSpatial notes with **Canvas**." },
+    { "id": "b2", "type": "file", "x": 120, "y": -120,
+      "width": 400, "height": 300, "file": "Notes/Research.md" }
+  ],
+  "edges": [
+    { "id": "e1", "fromNode": "a1", "fromSide": "right",
+      "toNode": "b2", "toSide": "left", "label": "supports" }
+  ]
+}</code></pre>
+</div>
+<div class="callout">
+  <div class="co-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg>Fully compatible</div>
+  <p>Fable reads and writes JSON Canvas 1.0 exactly, preserving fields it does not recognize. A canvas made in Obsidian opens in Fable and vice versa. The full schema is in the <a class="inline-link" href="file-format-reference.html">file format reference</a>.</p>
+</div>
+        <nav class="docs-pager" aria-label="Page navigation">
+          <a class="pager-link prev" href="graph-view.html">
+            <span class="dir">Previous</span>
+            <span class="ttl">Graph view</span>
+          </a>
+          <a class="pager-link next" href="daily-notes-templates.html">
+            <span class="dir">Next</span>
+            <span class="ttl">Daily notes &amp; templates</span>
+          </a>
+        </nav>
+      </article>
+    </div>
+
+    <nav class="docs-toc" aria-label="On this page">
+      <div class="toc-title">On this page</div>
+      <a href="#creating">Creating a canvas</a>
+      <a href="#cards">The four kinds of card</a>
+      <a href="#connections">Connections</a>
+      <a href="#colors">Colors</a>
+      <a href="#canvas-hotkeys">Canvas shortcuts</a>
+      <a href="#format">The .canvas format</a>
+    </nav>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../index.html" aria-label="Fable home">
+            <img src="../assets/logo.svg" alt="" width="30" height="30">
+            <span class="wordmark">Fable</span>
+          </a>
+          <p>The fast, open home for linked notes. Local-first, plain Markdown, yours to keep.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="../index.html#features">Features</a>
+          <a href="../index.html#compatibility">Vault compatibility</a>
+          <a href="../downloads.html">Downloads</a>
+        </div>
+        <div class="footer-col">
+          <h4>Documentation</h4>
+          <a href="index.html">Get started</a>
+          <a href="../index.html#philosophy">Philosophy</a>
+        </div>
+        <div class="footer-col">
+          <h4>Platforms</h4>
+          <a href="../downloads.html">Windows</a>
+          <div class="soon-item">macOS <span class="chip-soon">Soon</span></div>
+          <div class="soon-item">Linux <span class="chip-soon">Soon</span></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span class="mono">&copy; <span data-year>2026</span> Fable. Local-first. Plain files. Yours.</span>
+        <span class="faint">Fable is an independent app and is not affiliated with Obsidian.md.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/site.js" defer></script>
+</body>
+</html>

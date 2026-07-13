@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Graph view: Fable Documentation</title>
+  <meta name="description" content="The global and local graph in Fable: nodes and edges, the Filters, Groups, Display and Forces panels, the depth slider, and performance tips.">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#17171f">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add("js");
+      try {
+        var t = localStorage.getItem("fable-theme");
+        d.setAttribute("data-theme",
+          (t === "light" || t === "dark") ? t :
+          (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"));
+      } catch (e) { d.setAttribute("data-theme", "dark"); }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="../index.html" aria-label="Fable home">
+        <img src="../assets/logo.svg" alt="" width="30" height="30">
+        <span class="wordmark">Fable</span>
+        <span class="chip chip-mono" style="margin-left:2px">Docs</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../index.html#features">Features</a>
+        <a href="../index.html#compatibility">Compatibility</a>
+        <a href="../index.html#philosophy">Philosophy</a>
+        <a href="index.html" aria-current="page">Docs</a>
+      </nav>
+      <div class="nav-right">
+        <button class="icon-btn theme-toggle" data-theme-toggle type="button" aria-pressed="true" aria-label="Switch to light theme">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <a class="btn btn-primary nav-cta-desktop" href="../downloads.html">Download</a>
+        <button class="icon-btn nav-toggle" data-nav-toggle type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="../index.html#features">Features</a>
+      <a href="../index.html#compatibility">Compatibility</a>
+      <a href="../index.html#philosophy">Philosophy</a>
+      <a href="index.html">Docs</a>
+      <hr>
+      <a class="btn btn-primary btn-block" href="../downloads.html">Download for Windows</a>
+    </div>
+  </header>
+
+  <div class="docs-shell" id="main">
+    <aside class="docs-sidebar" aria-label="Documentation navigation">
+      <div class="docs-search" role="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="search" class="docs-search-input" placeholder="Search the docs" aria-label="Search the documentation" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="docs-search-listbox" aria-autocomplete="list">
+        <span class="kbd" aria-hidden="true">/</span>
+        <div class="docs-search-results" id="docs-search-listbox" role="listbox" hidden></div>
+      </div>
+      <nav class="docs-nav">
+        <div class="docs-group">
+          <div class="grp-title">Getting Started</div>
+          <a href="index.html">Get started</a>
+          <a href="introduction.html">Introduction to Fable</a>
+          <a href="create-open-vault.html">Create or open a vault</a>
+          <a href="interface-tour.html">Tour of the interface</a>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Writing &amp; Formatting</div>
+          <a href="files-folders-attachments.html">Files, folders &amp; attachments</a>
+          <a href="editing-reading-modes.html">Editing &amp; reading modes</a>
+          <a href="basic-formatting.html">Basic formatting syntax</a>
+          <a href="advanced-syntax.html">Advanced syntax</a>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Linking &amp; Organizing</div>
+          <a href="internal-links-embeds.html">Internal links &amp; embeds</a>
+          <a href="backlinks-outgoing.html">Backlinks &amp; outgoing links</a>
+          <a href="tags.html">Tags</a>
+          <a href="properties.html">Properties (frontmatter)</a>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Finding &amp; Navigating</div>
+          <a href="search.html">Search</a>
+          <a href="quick-switcher-command-palette.html">Quick switcher &amp; palette</a>
+          <a href="panes-tabs-workspaces.html">Panes, tabs &amp; workspaces</a>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Views &amp; Visualization</div>
+          <a href="graph-view.html" aria-current="page">Graph view</a>
+          <a href="canvas.html">Canvas</a>
+          <span class="soon-item">Bases <span class="chip-soon">Soon</span></span>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Capture Workflows</div>
+          <a href="daily-notes-templates.html">Daily notes &amp; templates</a>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Customization</div>
+          <a href="appearance-themes-css.html">Appearance, themes &amp; CSS</a>
+          <a href="hotkeys.html">Hotkeys</a>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Plugins &amp; Extensibility</div>
+          <a href="core-plugins.html">Core plugins</a>
+          <span class="soon-item">Community plugins &amp; security <span class="chip-soon">Soon</span></span>
+          <span class="soon-item">Developer reference <span class="chip-soon">Soon</span></span>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Services &amp; Platforms</div>
+          <span class="soon-item">Sync, Publish &amp; mobile <span class="chip-soon">Soon</span></span>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Reference</div>
+          <a href="keyboard-shortcuts.html">Keyboard shortcuts</a>
+          <a href="file-format-reference.html">File format reference</a>
+          <span class="soon-item">Obsidian URI <span class="chip-soon">Soon</span></span>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="docs-content">
+      <article class="docs-article">
+<div class="breadcrumb"><a href="index.html">Docs</a> / Views &amp; Visualization</div>
+<h1>Graph view</h1>
+<p class="doc-lead">The graph draws your vault as a living map: every note a node, every link an edge, arranged by a physics simulation. It comes in two sizes, the whole vault and the neighborhood of one note.</p>
+
+<figure class="figure">
+  <img src="../assets/shots/graph-dark.png" alt="The Fable global graph: demo notes drawn as connected nodes, with larger nodes for more-connected notes and the graph settings panel open on the left." width="1520" height="950" loading="lazy">
+  <figcaption>The global graph, with the settings panel open. Node size grows with a note's connections.</figcaption>
+</figure>
+
+<h2 id="whats-in-the-graph">What the graph shows</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Element</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><b>Node</b></td><td>A note. Optionally also tags, attachments, and unresolved links, shown as ghost nodes for notes that do not exist yet.</td></tr>
+    <tr><td><b>Edge</b></td><td>A link between two notes, from wikilinks, Markdown links or embeds.</td></tr>
+    <tr><td><b>Node size</b></td><td>Grows with the number of references a note has, so hubs stand out.</td></tr>
+    <tr><td><b>Orphan</b></td><td>A note with no links in or out. You can show or hide them.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="opening">Opening the graph</h2>
+<ul class="bullets">
+  <li><b>Global graph:</b> click the graph icon in the ribbon, or run <b>Graph view: Open graph view</b> from the command palette.</li>
+  <li><b>Local graph:</b> run <b>Graph view: Open local graph</b> to see just the notes around the active note. It re-centers as you move between notes, and works well docked in the right sidebar.</li>
+</ul>
+
+<h2 id="navigating">Navigating</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Input</th><th>Action</th></tr></thead>
+  <tbody>
+    <tr><td>Scroll, or <kbd>+</kbd> / <kbd>-</kbd></td><td>Zoom in and out</td></tr>
+    <tr><td>Drag empty space, or arrow keys</td><td>Pan (<kbd>Shift</kbd> + arrows pans faster)</td></tr>
+    <tr><td>Hover a node</td><td>Highlight it and its direct neighbors; everything else dims</td></tr>
+    <tr><td>Click a node</td><td>Open the note; the usual <a class="inline-link" href="panes-tabs-workspaces.html">modifier clicks</a> open it in a new tab or split</td></tr>
+    <tr><td>Drag a node</td><td>Reposition it; the simulation reflows around it</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Node labels fade in as you zoom closer, controlled by the text fade threshold below.</p>
+
+<h2 id="settings">The settings panel</h2>
+<p>The panel in the corner of the graph has four collapsible groups. Its state is remembered.</p>
+
+<h3>Filters</h3>
+<ul class="bullets">
+  <li><b>Search files</b> narrows the graph with a full <a class="inline-link" href="search.html">search query</a>, so <code>path:"Projects" -tag:#archive</code> maps just that slice of the vault.</li>
+  <li><b>Tags</b>, <b>Attachments</b> and <b>Orphans</b> toggle those node kinds.</li>
+  <li><b>Existing files only</b> hides unresolved ghost nodes.</li>
+</ul>
+
+<h3>Groups</h3>
+<p>Color groups paint nodes that match a query. Add a group, give it a query like <code>tag:#idea</code> or <code>path:"Work"</code>, and pick a color. Groups make different areas of a big vault instantly readable.</p>
+
+<h3>Display</h3>
+<ul class="bullets">
+  <li><b>Arrows</b> draws link direction.</li>
+  <li><b>Text fade threshold</b> sets when labels appear as you zoom.</li>
+  <li><b>Node size</b> and <b>link thickness</b> scale the drawing.</li>
+  <li><b>Animate</b> replays your vault in creation order, a small time-lapse of your thinking.</li>
+</ul>
+
+<h3>Forces</h3>
+<p>Four sliders tune the physics: <b>center force</b> pulls the whole graph together, <b>repel force</b> pushes nodes apart, and <b>link force</b> and <b>link distance</b> set how tightly connected notes cluster. There is a reset control if you push the physics somewhere unhelpful.</p>
+
+<h2 id="local-graph">Local graph controls</h2>
+<p>The local graph adds two things:</p>
+<ul class="bullets">
+  <li>A <b>depth</b> slider: 1 shows direct neighbors, 2 adds their neighbors, and so on outward.</li>
+  <li><b>Incoming</b> and <b>outgoing</b> link toggles, to show only what points at the note, only what it points to, or both.</li>
+</ul>
+
+<h2 id="performance">Working with large vaults</h2>
+<p>The simulation's cost grows with nodes and edges, so a many-thousand-note graph settles more slowly. To keep it snappy:</p>
+<ul class="bullets">
+  <li>Filter with a search query, or hide tags, attachments and orphans.</li>
+  <li>Turn on <b>Existing files only</b> to drop ghost nodes.</li>
+  <li>Prefer the local graph with a small depth for day-to-day browsing.</li>
+  <li>Raise repel force or link distance to spread a dense tangle apart.</li>
+</ul>
+        <nav class="docs-pager" aria-label="Page navigation">
+          <a class="pager-link prev" href="panes-tabs-workspaces.html">
+            <span class="dir">Previous</span>
+            <span class="ttl">Panes, tabs &amp; workspaces</span>
+          </a>
+          <a class="pager-link next" href="canvas.html">
+            <span class="dir">Next</span>
+            <span class="ttl">Canvas</span>
+          </a>
+        </nav>
+      </article>
+    </div>
+
+    <nav class="docs-toc" aria-label="On this page">
+      <div class="toc-title">On this page</div>
+      <a href="#whats-in-the-graph">What the graph shows</a>
+      <a href="#opening">Opening the graph</a>
+      <a href="#navigating">Navigating</a>
+      <a href="#settings">The settings panel</a>
+      <a href="#local-graph">Local graph controls</a>
+      <a href="#performance">Working with large vaults</a>
+    </nav>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../index.html" aria-label="Fable home">
+            <img src="../assets/logo.svg" alt="" width="30" height="30">
+            <span class="wordmark">Fable</span>
+          </a>
+          <p>The fast, open home for linked notes. Local-first, plain Markdown, yours to keep.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="../index.html#features">Features</a>
+          <a href="../index.html#compatibility">Vault compatibility</a>
+          <a href="../downloads.html">Downloads</a>
+        </div>
+        <div class="footer-col">
+          <h4>Documentation</h4>
+          <a href="index.html">Get started</a>
+          <a href="../index.html#philosophy">Philosophy</a>
+        </div>
+        <div class="footer-col">
+          <h4>Platforms</h4>
+          <a href="../downloads.html">Windows</a>
+          <div class="soon-item">macOS <span class="chip-soon">Soon</span></div>
+          <div class="soon-item">Linux <span class="chip-soon">Soon</span></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span class="mono">&copy; <span data-year>2026</span> Fable. Local-first. Plain files. Yours.</span>
+        <span class="faint">Fable is an independent app and is not affiliated with Obsidian.md.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/site.js" defer></script>
+</body>
+</html>

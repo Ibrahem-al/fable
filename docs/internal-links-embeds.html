@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Internal links &amp; embeds: Fable Documentation</title>
+  <meta name="description" content="Wikilinks and Markdown links, aliases, links to headings and blocks, embeds and transclusion, link resolution, and automatic link updating on rename.">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#17171f">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add("js");
+      try {
+        var t = localStorage.getItem("fable-theme");
+        d.setAttribute("data-theme",
+          (t === "light" || t === "dark") ? t :
+          (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"));
+      } catch (e) { d.setAttribute("data-theme", "dark"); }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="../index.html" aria-label="Fable home">
+        <img src="../assets/logo.svg" alt="" width="30" height="30">
+        <span class="wordmark">Fable</span>
+        <span class="chip chip-mono" style="margin-left:2px">Docs</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../index.html#features">Features</a>
+        <a href="../index.html#compatibility">Compatibility</a>
+        <a href="../index.html#philosophy">Philosophy</a>
+        <a href="index.html" aria-current="page">Docs</a>
+      </nav>
+      <div class="nav-right">
+        <button class="icon-btn theme-toggle" data-theme-toggle type="button" aria-pressed="true" aria-label="Switch to light theme">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <a class="btn btn-primary nav-cta-desktop" href="../downloads.html">Download</a>
+        <button class="icon-btn nav-toggle" data-nav-toggle type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="../index.html#features">Features</a>
+      <a href="../index.html#compatibility">Compatibility</a>
+      <a href="../index.html#philosophy">Philosophy</a>
+      <a href="index.html">Docs</a>
+      <hr>
+      <a class="btn btn-primary btn-block" href="../downloads.html">Download for Windows</a>
+    </div>
+  </header>
+
+  <div class="docs-shell" id="main">
+    <aside class="docs-sidebar" aria-label="Documentation navigation">
+      <div class="docs-search" role="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="search" class="docs-search-input" placeholder="Search the docs" aria-label="Search the documentation" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="docs-search-listbox" aria-autocomplete="list">
+        <span class="kbd" aria-hidden="true">/</span>
+        <div class="docs-search-results" id="docs-search-listbox" role="listbox" hidden></div>
+      </div>
+      <nav class="docs-nav">
+        <div class="docs-group">
+          <div class="grp-title">Getting Started</div>
+          <a href="index.html">Get started</a>
+          <a href="introduction.html">Introduction to Fable</a>
+          <a href="create-open-vault.html">Create or open a vault</a>
+          <a href="interface-tour.html">Tour of the interface</a>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Writing &amp; Formatting</div>
+          <a href="files-folders-attachments.html">Files, folders &amp; attachments</a>
+          <a href="editing-reading-modes.html">Editing &amp; reading modes</a>
+          <a href="basic-formatting.html">Basic formatting syntax</a>
+          <a href="advanced-syntax.html">Advanced syntax</a>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Linking &amp; Organizing</div>
+          <a href="internal-links-embeds.html" aria-current="page">Internal links &amp; embeds</a>
+          <a href="backlinks-outgoing.html">Backlinks &amp; outgoing links</a>
+          <a href="tags.html">Tags</a>
+          <a href="properties.html">Properties (frontmatter)</a>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Finding &amp; Navigating</div>
+          <a href="search.html">Search</a>
+          <a href="quick-switcher-command-palette.html">Quick switcher &amp; palette</a>
+          <a href="panes-tabs-workspaces.html">Panes, tabs &amp; workspaces</a>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Views &amp; Visualization</div>
+          <a href="graph-view.html">Graph view</a>
+          <a href="canvas.html">Canvas</a>
+          <span class="soon-item">Bases <span class="chip-soon">Soon</span></span>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Capture Workflows</div>
+          <a href="daily-notes-templates.html">Daily notes &amp; templates</a>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Customization</div>
+          <a href="appearance-themes-css.html">Appearance, themes &amp; CSS</a>
+          <a href="hotkeys.html">Hotkeys</a>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Plugins &amp; Extensibility</div>
+          <a href="core-plugins.html">Core plugins</a>
+          <span class="soon-item">Community plugins &amp; security <span class="chip-soon">Soon</span></span>
+          <span class="soon-item">Developer reference <span class="chip-soon">Soon</span></span>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Services &amp; Platforms</div>
+          <span class="soon-item">Sync, Publish &amp; mobile <span class="chip-soon">Soon</span></span>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Reference</div>
+          <a href="keyboard-shortcuts.html">Keyboard shortcuts</a>
+          <a href="file-format-reference.html">File format reference</a>
+          <span class="soon-item">Obsidian URI <span class="chip-soon">Soon</span></span>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="docs-content">
+      <article class="docs-article">
+<div class="breadcrumb"><a href="index.html">Docs</a> / Linking &amp; Organizing</div>
+<h1>Internal links &amp; embeds</h1>
+<p class="doc-lead">Links are what turn a folder of notes into a connected body of knowledge. Fable makes linking effortless: type two brackets, pick a note, and you are done. This page covers every kind of link and embed.</p>
+
+<h2 id="wikilinks">Wikilinks and Markdown links</h2>
+<p>The quickest way to link is a wikilink. Type <code>[[</code> and start typing a note name; Fable autocompletes existing notes and offers to create a new one if there is no match.</p>
+<div class="code-block">
+<pre><code>See [[Three laws of motion]] for details.
+Link into a folder with [[Physics/Kinematics]].
+Link a non-note file by its full name: [[Diagram 1.png]].</code></pre>
+</div>
+<p>Fable also reads standard Markdown links, where the destination is URL-encoded (spaces become <code>%20</code>):</p>
+<div class="code-block">
+<pre><code>See [Three laws of motion](Three%20laws%20of%20motion.md).</code></pre>
+</div>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Setting</th><th>Effect</th></tr></thead>
+  <tbody>
+    <tr><td><b>Use [[Wikilinks]]</b> (on by default)</td><td>Autocomplete writes wikilinks. Turn it off to write Markdown links instead.</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="table-note">Whatever you choose, Fable always reads both formats, so a vault that mixes them works fine.</p>
+
+<h2 id="aliases">Aliases and display text</h2>
+<p>Add a pipe to show different text than the note name:</p>
+<div class="code-block">
+<pre><code>[[Internal links|the way links work]]
+[[Physics/Kinematics|kinematics]]</code></pre>
+</div>
+<p>To give a note permanent alternative names, list them in the <code>aliases</code> property at the top of the note:</p>
+<div class="code-block">
+<pre><code>---
+aliases:
+  - JFK
+  - President Kennedy
+---</code></pre>
+</div>
+<p>Now typing <code>[[JFK</code> finds the note. When you pick an alias from autocomplete, Fable writes <code>[[John F. Kennedy|JFK]]</code>, keeping the real note as the target and the alias as the display text. Aliases also surface in the <a class="inline-link" href="quick-switcher-command-palette.html">quick switcher</a> and in unlinked mentions.</p>
+
+<h2 id="headings-blocks">Linking to headings and blocks</h2>
+<p>Use <code>#</code> to point at a heading and <code>#^</code> to point at a specific block.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Target</th><th>Syntax</th></tr></thead>
+  <tbody>
+    <tr><td>A heading in another note</td><td><code>[[About Fable#Philosophy]]</code></td></tr>
+    <tr><td>A heading in the current note</td><td><code>[[#A later section]]</code></td></tr>
+    <tr><td>A subheading, by path</td><td><code>[[Guide#Setup#Requirements]]</code></td></tr>
+    <tr><td>A specific block</td><td><code>[[Daily note#^cell-fact]]</code></td></tr>
+  </tbody>
+</table>
+</div>
+<p>When you type <code>[[Note#</code>, Fable lists that note's headings; type <code>[[Note#^</code> to pick a block and it will add a block id if the block does not have one. See <a class="inline-link" href="advanced-syntax.html">block identifiers</a> for how to write ids by hand.</p>
+
+<h2 id="embeds">Embeds and transclusion</h2>
+<p>Put a <code>!</code> in front of any internal link to embed the target's rendered content inline. Embeds stay live: when the source changes, the embed updates.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Embed</th><th>Syntax</th></tr></thead>
+  <tbody>
+    <tr><td>A whole note</td><td><code>![[Internal links]]</code></td></tr>
+    <tr><td>One heading section</td><td><code>![[Internal links#Embeds]]</code></td></tr>
+    <tr><td>A single block</td><td><code>![[Daily note#^cell-fact]]</code></td></tr>
+    <tr><td>An image</td><td><code>![[Diagram 1.png]]</code></td></tr>
+    <tr><td>A canvas</td><td><code>![[My board.canvas]]</code></td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Sizing images and PDFs</h3>
+<p>For an embedded image, add a pixel width, or width and height, after a pipe. For external Markdown images, the size goes inside the alt-text brackets instead.</p>
+<div class="code-block">
+<pre><code>![[Diagram 1.png|300]]        embed at 300px wide
+![[Diagram 1.png|300x200]]    embed at 300 by 200
+![300](https://example.com/cat.jpg)   external image, 300px wide
+
+![[Report.pdf#page=3]]        open the PDF at page 3
+![[Report.pdf#height=400]]    constrain the embed height</code></pre>
+</div>
+
+<h2 id="resolution">How links resolve</h2>
+<p>When Fable writes a link, the path it uses is set by <b>Settings &rarr; Files and links &rarr; New link format</b>:</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Option</th><th>What Fable writes</th></tr></thead>
+  <tbody>
+    <tr><td><b>Shortest path when possible</b> (default)</td><td>Just the note name when it is unique, falling back to a longer path only to resolve a clash.</td></tr>
+    <tr><td>Relative path to file</td><td>A path relative to the current note's folder.</td></tr>
+    <tr><td>Absolute path in vault</td><td>The full path from the vault root.</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Note names match case-insensitively, so <code>[[my note]]</code> finds <em>My Note</em>. The <code>.md</code> extension is optional for notes but required for other file types.</p>
+
+<h3>Links to notes that do not exist yet</h3>
+<p>A link whose target is missing is shown in a distinct, muted style. This is a feature, not an error: <b>click it and Fable creates the note</b> and opens it, ready to write. These unresolved links are still tracked, and they appear in the <a class="inline-link" href="graph-view.html">graph</a> as placeholder nodes, so you can see the shape of ideas you have not written yet.</p>
+
+<h2 id="auto-update">Automatic link updating</h2>
+<div class="callout">
+  <div class="co-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Rename freely</div>
+  <p>With <b>Automatically update internal links</b> on (the default), renaming or moving a note inside Fable rewrites every link and embed that points to it, across the whole vault. You never have to hunt down broken links.</p>
+</div>
+<ul class="bullets">
+  <li>This covers both wikilink and Markdown-link formats.</li>
+  <li>Renaming a <em>heading</em> does not update <code>#heading</code> links; only file renames and moves are covered.</li>
+  <li>A rename made outside Fable, in another app, cannot trigger the update, because Fable did not perform it.</li>
+</ul>
+        <nav class="docs-pager" aria-label="Page navigation">
+          <a class="pager-link prev" href="advanced-syntax.html">
+            <span class="dir">Previous</span>
+            <span class="ttl">Advanced syntax</span>
+          </a>
+          <a class="pager-link next" href="backlinks-outgoing.html">
+            <span class="dir">Next</span>
+            <span class="ttl">Backlinks &amp; outgoing links</span>
+          </a>
+        </nav>
+      </article>
+    </div>
+
+    <nav class="docs-toc" aria-label="On this page">
+      <div class="toc-title">On this page</div>
+      <a href="#wikilinks">Wikilinks and Markdown links</a>
+      <a href="#aliases">Aliases and display text</a>
+      <a href="#headings-blocks">Linking to headings and blocks</a>
+      <a href="#embeds">Embeds and transclusion</a>
+      <a href="#resolution">How links resolve</a>
+      <a href="#auto-update">Automatic link updating</a>
+    </nav>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../index.html" aria-label="Fable home">
+            <img src="../assets/logo.svg" alt="" width="30" height="30">
+            <span class="wordmark">Fable</span>
+          </a>
+          <p>The fast, open home for linked notes. Local-first, plain Markdown, yours to keep.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="../index.html#features">Features</a>
+          <a href="../index.html#compatibility">Vault compatibility</a>
+          <a href="../downloads.html">Downloads</a>
+        </div>
+        <div class="footer-col">
+          <h4>Documentation</h4>
+          <a href="index.html">Get started</a>
+          <a href="../index.html#philosophy">Philosophy</a>
+        </div>
+        <div class="footer-col">
+          <h4>Platforms</h4>
+          <a href="../downloads.html">Windows</a>
+          <div class="soon-item">macOS <span class="chip-soon">Soon</span></div>
+          <div class="soon-item">Linux <span class="chip-soon">Soon</span></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span class="mono">&copy; <span data-year>2026</span> Fable. Local-first. Plain files. Yours.</span>
+        <span class="faint">Fable is an independent app and is not affiliated with Obsidian.md.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/site.js" defer></script>
+</body>
+</html>

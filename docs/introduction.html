@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Introduction to Fable: Fable Documentation</title>
+  <meta name="description" content="What Fable is: a fast, local-first, plain-Markdown knowledge base that opens your existing Obsidian vaults. Philosophy, who it is for, and how it compares.">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#17171f">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add("js");
+      try {
+        var t = localStorage.getItem("fable-theme");
+        d.setAttribute("data-theme",
+          (t === "light" || t === "dark") ? t :
+          (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"));
+      } catch (e) { d.setAttribute("data-theme", "dark"); }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="../index.html" aria-label="Fable home">
+        <img src="../assets/logo.svg" alt="" width="30" height="30">
+        <span class="wordmark">Fable</span>
+        <span class="chip chip-mono" style="margin-left:2px">Docs</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../index.html#features">Features</a>
+        <a href="../index.html#compatibility">Compatibility</a>
+        <a href="../index.html#philosophy">Philosophy</a>
+        <a href="index.html" aria-current="page">Docs</a>
+      </nav>
+      <div class="nav-right">
+        <button class="icon-btn theme-toggle" data-theme-toggle type="button" aria-pressed="true" aria-label="Switch to light theme">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <a class="btn btn-primary nav-cta-desktop" href="../downloads.html">Download</a>
+        <button class="icon-btn nav-toggle" data-nav-toggle type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="../index.html#features">Features</a>
+      <a href="../index.html#compatibility">Compatibility</a>
+      <a href="../index.html#philosophy">Philosophy</a>
+      <a href="index.html">Docs</a>
+      <hr>
+      <a class="btn btn-primary btn-block" href="../downloads.html">Download for Windows</a>
+    </div>
+  </header>
+
+  <div class="docs-shell" id="main">
+    <aside class="docs-sidebar" aria-label="Documentation navigation">
+      <div class="docs-search" role="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="search" class="docs-search-input" placeholder="Search the docs" aria-label="Search the documentation" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="docs-search-listbox" aria-autocomplete="list">
+        <span class="kbd" aria-hidden="true">/</span>
+        <div class="docs-search-results" id="docs-search-listbox" role="listbox" hidden></div>
+      </div>
+      <nav class="docs-nav">
+        <div class="docs-group">
+          <div class="grp-title">Getting Started</div>
+          <a href="index.html">Get started</a>
+          <a href="introduction.html" aria-current="page">Introduction to Fable</a>
+          <a href="create-open-vault.html">Create or open a vault</a>
+          <a href="interface-tour.html">Tour of the interface</a>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Writing &amp; Formatting</div>
+          <a href="files-folders-attachments.html">Files, folders &amp; attachments</a>
+          <a href="editing-reading-modes.html">Editing &amp; reading modes</a>
+          <a href="basic-formatting.html">Basic formatting syntax</a>
+          <a href="advanced-syntax.html">Advanced syntax</a>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Linking &amp; Organizing</div>
+          <a href="internal-links-embeds.html">Internal links &amp; embeds</a>
+          <a href="backlinks-outgoing.html">Backlinks &amp; outgoing links</a>
+          <a href="tags.html">Tags</a>
+          <a href="properties.html">Properties (frontmatter)</a>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Finding &amp; Navigating</div>
+          <a href="search.html">Search</a>
+          <a href="quick-switcher-command-palette.html">Quick switcher &amp; palette</a>
+          <a href="panes-tabs-workspaces.html">Panes, tabs &amp; workspaces</a>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Views &amp; Visualization</div>
+          <a href="graph-view.html">Graph view</a>
+          <a href="canvas.html">Canvas</a>
+          <span class="soon-item">Bases <span class="chip-soon">Soon</span></span>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Capture Workflows</div>
+          <a href="daily-notes-templates.html">Daily notes &amp; templates</a>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Customization</div>
+          <a href="appearance-themes-css.html">Appearance, themes &amp; CSS</a>
+          <a href="hotkeys.html">Hotkeys</a>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Plugins &amp; Extensibility</div>
+          <a href="core-plugins.html">Core plugins</a>
+          <span class="soon-item">Community plugins &amp; security <span class="chip-soon">Soon</span></span>
+          <span class="soon-item">Developer reference <span class="chip-soon">Soon</span></span>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Services &amp; Platforms</div>
+          <span class="soon-item">Sync, Publish &amp; mobile <span class="chip-soon">Soon</span></span>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Reference</div>
+          <a href="keyboard-shortcuts.html">Keyboard shortcuts</a>
+          <a href="file-format-reference.html">File format reference</a>
+          <span class="soon-item">Obsidian URI <span class="chip-soon">Soon</span></span>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="docs-content">
+      <article class="docs-article">
+<div class="breadcrumb"><a href="index.html">Docs</a> / Getting Started</div>
+<h1>Introduction to Fable</h1>
+<p class="doc-lead">Fable is a fast, local-first knowledge base for linked Markdown notes. Your writing lives in a folder of plain text files that you own outright, and Fable is the lens that makes those files searchable, linkable, and a pleasure to work in.</p>
+
+<p>If you already keep an Obsidian vault, Fable opens it directly. Nothing is imported, converted, or locked away. Fable reads and writes the same files, so you can switch between apps, edit notes in any text editor, and keep your work for decades without depending on any one program.</p>
+
+<h2 id="plain-files">A knowledge base built on plain files</h2>
+<p>Every note in Fable is an ordinary UTF-8 Markdown file with a <code>.md</code> extension. There is no database that owns your content and no proprietary wrapper around it. Open any note outside Fable and you will find readable text:</p>
+<div class="code-block">
+<pre><code><span class="tok-c"># The Feynman technique</span>
+
+A technique for learning by explaining an idea in plain language.
+Related to [[Spaced repetition]] and tagged #learning.
+
+&gt; [!tip] Teach to learn
+&gt; If you cannot explain it simply, you do not understand it yet.</code></pre>
+</div>
+<p>Because the files are the source of truth, everything else Fable shows you, the graph, backlinks, search results, the tag list, is derived from those files and rebuilt as they change. Delete Fable tomorrow and your notes are still just a folder of Markdown on your disk.</p>
+
+<h2 id="your-files-your-folder">Your files, your folder</h2>
+<p>Fable is built around a few firm commitments:</p>
+<ul class="bullets">
+  <li><b>Local-first.</b> Your vault is a folder on your own computer. Fable works fully offline and needs no account to download, install, or use.</li>
+  <li><b>Plain text forever.</b> Notes are Markdown, attachments are ordinary files, and configuration is human-readable JSON. Formats you can read without Fable.</li>
+  <li><b>The file system is the truth.</b> Edit a note in another editor, move a file in your OS file manager, or restore one from a backup, and Fable reflects the change automatically, with no restart.</li>
+  <li><b>Yours to keep.</b> No lock-in, no server that has to be running, no format that only one app understands.</li>
+</ul>
+
+<h2 id="obsidian-compatible">Obsidian-compatible by design</h2>
+<p>Fable is a ground-up app, but it treats the Obsidian vault format as a compatibility contract rather than a loose inspiration. That means the things that make up a vault all work the same way:</p>
+<ul class="bullets">
+  <li><code>[[Wikilinks]]</code>, aliases, heading links and block references.</li>
+  <li>Obsidian Flavored Markdown, including <code>==highlights==</code>, callouts, tasks and math.</li>
+  <li>YAML frontmatter properties, inline <code>#tags</code>, and the <code>tags</code>/<code>aliases</code>/<code>cssclasses</code> keys.</li>
+  <li><code>.canvas</code> boards in the open JSON Canvas format.</li>
+  <li>The <code>.obsidian</code> configuration folder, so your settings travel with your vault.</li>
+</ul>
+<p>A real Obsidian vault opens unchanged in Fable, and a vault you build in Fable opens in Obsidian. If you are migrating, there is nothing to convert.</p>
+
+<h2 id="who-its-for">Who Fable is for</h2>
+<p>Fable suits anyone who wants durable, connected notes without handing their thinking to a cloud service: researchers and students building a body of knowledge, writers drafting in Markdown, engineers keeping a personal wiki, and anyone who has outgrown a single long document. If you value speed, ownership, and files that will still open in ten years, Fable is for you.</p>
+
+<h2 id="how-it-compares">How Fable compares</h2>
+<p>Tools like Notion and Roam Research store your content in a hosted, account-based block database. They are powerful, but your notes live on someone else's server in a format only that product fully understands. Fable takes the opposite bet: a local folder of plain Markdown that you control, closer in spirit to tools like Logseq, but presented as a document editor over flat, human-readable files.</p>
+<p>The trade is deliberate. You give up built-in real-time cloud collaboration in exchange for durability, privacy, and ownership. Your notes are portable text on your own disk, not rows in a database you rent.</p>
+
+<h2 id="not-in-v1">What is not in Fable yet</h2>
+<div class="callout">
+  <div class="co-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>Honest about scope</div>
+  <p>Fable's first release focuses on everything you do inside a local vault. Hosted sync between devices, publishing notes to a website, a community-plugin marketplace, and mobile apps are not part of this version. macOS and Linux builds are on the way. We would rather ship a fast, trustworthy local app than imply features that are not there.</p>
+</div>
+<p>Ready to start? The next pages walk you through creating or opening a vault and finding your way around the window.</p>
+        <nav class="docs-pager" aria-label="Page navigation">
+          <a class="pager-link prev" href="index.html">
+            <span class="dir">Previous</span>
+            <span class="ttl">Get started</span>
+          </a>
+          <a class="pager-link next" href="create-open-vault.html">
+            <span class="dir">Next</span>
+            <span class="ttl">Create or open a vault</span>
+          </a>
+        </nav>
+      </article>
+    </div>
+
+    <nav class="docs-toc" aria-label="On this page">
+      <div class="toc-title">On this page</div>
+      <a href="#plain-files">A knowledge base built on plain files</a>
+      <a href="#your-files-your-folder">Your files, your folder</a>
+      <a href="#obsidian-compatible">Obsidian-compatible by design</a>
+      <a href="#who-its-for">Who Fable is for</a>
+      <a href="#how-it-compares">How Fable compares</a>
+      <a href="#not-in-v1">What is not in Fable yet</a>
+    </nav>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../index.html" aria-label="Fable home">
+            <img src="../assets/logo.svg" alt="" width="30" height="30">
+            <span class="wordmark">Fable</span>
+          </a>
+          <p>The fast, open home for linked notes. Local-first, plain Markdown, yours to keep.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="../index.html#features">Features</a>
+          <a href="../index.html#compatibility">Vault compatibility</a>
+          <a href="../downloads.html">Downloads</a>
+        </div>
+        <div class="footer-col">
+          <h4>Documentation</h4>
+          <a href="index.html">Get started</a>
+          <a href="../index.html#philosophy">Philosophy</a>
+        </div>
+        <div class="footer-col">
+          <h4>Platforms</h4>
+          <a href="../downloads.html">Windows</a>
+          <div class="soon-item">macOS <span class="chip-soon">Soon</span></div>
+          <div class="soon-item">Linux <span class="chip-soon">Soon</span></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span class="mono">&copy; <span data-year>2026</span> Fable. Local-first. Plain files. Yours.</span>
+        <span class="faint">Fable is an independent app and is not affiliated with Obsidian.md.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/site.js" defer></script>
+</body>
+</html>
