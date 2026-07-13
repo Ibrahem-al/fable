@@ -2,10 +2,10 @@
 
 **A fast, local-first, Obsidian-compatible knowledge base.** Fable is a full replica of [Obsidian](https://obsidian.md) built from the ground up against the specification in [`OBSIDIAN_SPECIFICATION.md`](OBSIDIAN_SPECIFICATION.md) by an orchestrated fleet of Claude agents. Your notes are plain Markdown files in folders on your disk — a real Obsidian vault opens in Fable unchanged, and a Fable vault opens in Obsidian.
 
-- **Live site:** _\<LIVE_SITE_URL\>_
-- **Downloads (Windows installer · portable · self-hosted web):** _\<DOWNLOADS_URL\>_
-- **Try it in your browser (demo vault, nothing to install):** _\<DEMO_URL\>_
-- **Documentation:** _\<DOCS_URL\>_
+- **Live site:** https://ibrahem-al.github.io/fable/
+- **Downloads (Windows installer · portable · self-hosted web):** https://ibrahem-al.github.io/fable/downloads.html
+- **Try it in your browser (demo vault, nothing to install):** https://ibrahem-al.github.io/fable/demo/
+- **Documentation:** https://ibrahem-al.github.io/fable/docs/index.html
 
 ## Quickstart
 
