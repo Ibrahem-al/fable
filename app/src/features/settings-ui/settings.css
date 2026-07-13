@@ -1,0 +1,496 @@
+/* =============================================================================
+   Fable settings + theming UI — OWNER: W5e settings-theming.
+   Consumes only var(--token) from the integrator-owned tokens.css.
+   ========================================================================== */
+
+/* Upsize the shared modal box when it hosts the settings surface. The modal
+   host (workspace app-shell) sizes .fable-modal for small palettes; :has lets
+   us claim the larger settings footprint from our own stylesheet without
+   touching integrator files. */
+.fable-modal:has(> .fable-settings) {
+  width: min(1040px, 92vw);
+  max-width: min(1040px, 92vw);
+  height: min(680px, 80vh);
+  max-height: min(680px, 80vh);
+  padding: 0;
+  overflow: hidden;
+}
+
+.fable-settings {
+  display: flex;
+  height: 100%;
+  min-height: 0;
+  color: var(--text-normal);
+  font-size: var(--font-ui-small);
+}
+
+/* ---- left nav ------------------------------------------------------------ */
+.fable-settings-nav {
+  flex: 0 0 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--size-4-3) var(--size-4-2);
+  background: var(--background-secondary);
+  border-right: 1px solid var(--divider-color);
+  overflow-y: auto;
+}
+.fable-settings-nav-title {
+  font-size: var(--font-ui-smaller);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-faint);
+  padding: var(--size-4-1) var(--size-4-2) var(--size-4-2);
+}
+.fable-settings-tab {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2);
+  width: 100%;
+  text-align: left;
+  padding: var(--size-4-2) var(--size-4-2);
+  border: none;
+  border-radius: var(--radius-s);
+  background: transparent;
+  color: var(--nav-item-color);
+  font-size: var(--font-ui-small);
+  cursor: var(--cursor-link);
+}
+.fable-settings-tab:hover {
+  background: var(--nav-item-background-hover);
+  color: var(--nav-item-color-hover);
+}
+.fable-settings-tab.is-active {
+  background: var(--nav-item-background-active);
+  color: var(--nav-item-color-active);
+  font-weight: var(--nav-item-weight-active);
+}
+
+/* ---- right panel --------------------------------------------------------- */
+.fable-settings-panel {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.fable-settings-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--size-4-3) var(--size-4-5);
+  border-bottom: 1px solid var(--divider-color);
+}
+.fable-settings-panel-title {
+  margin: 0;
+  font-size: var(--font-ui-large);
+  font-weight: var(--font-semibold);
+}
+.fable-settings-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-s);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: var(--cursor-link);
+}
+.fable-settings-close:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+.fable-settings-content {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: var(--size-4-2) var(--size-4-5) var(--size-4-8);
+}
+
+/* ---- sections + rows ----------------------------------------------------- */
+.fable-settings-section {
+  padding: var(--size-4-3) 0;
+}
+.fable-settings-heading {
+  font-size: var(--font-ui-smaller);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-accent);
+  font-weight: var(--font-semibold);
+  padding: var(--size-4-2) 0;
+  border-bottom: 1px solid var(--divider-color);
+  margin-bottom: var(--size-4-1);
+}
+.fable-setting-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-4-4);
+  padding: var(--size-4-3) 0;
+  border-top: 1px solid var(--background-modifier-border);
+}
+.fable-settings-section .fable-setting-item:first-of-type {
+  border-top: none;
+}
+.fable-setting-item.is-vertical {
+  flex-direction: column;
+  align-items: stretch;
+}
+.fable-setting-info {
+  min-width: 0;
+}
+.fable-setting-name {
+  font-size: var(--font-ui-small);
+  color: var(--text-normal);
+}
+.fable-setting-desc {
+  font-size: var(--font-ui-smaller);
+  color: var(--text-muted);
+  margin-top: 2px;
+  line-height: var(--line-height-tight);
+}
+.fable-setting-control {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2);
+}
+.fable-setting-item.is-vertical .fable-setting-control {
+  margin-top: var(--size-4-2);
+}
+
+/* ---- controls ------------------------------------------------------------ */
+.fable-toggle {
+  position: relative;
+  width: 38px;
+  height: 22px;
+  flex: 0 0 auto;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: var(--toggle-background);
+  cursor: var(--cursor-link);
+  transition: background 120ms ease;
+}
+.fable-toggle.is-enabled {
+  background: var(--interactive-accent);
+}
+.fable-toggle-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--toggle-thumb-color);
+  box-shadow: var(--shadow-s);
+  transition: transform 120ms ease;
+}
+.fable-toggle.is-enabled .fable-toggle-thumb {
+  transform: translateX(16px);
+}
+
+.fable-dropdown {
+  min-width: 180px;
+  max-width: 260px;
+  padding: var(--size-4-1) var(--size-4-2);
+  font: inherit;
+  color: var(--text-normal);
+  background: var(--interactive-normal);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+  cursor: var(--cursor-link);
+}
+.fable-dropdown:hover {
+  background: var(--interactive-hover);
+}
+
+.fable-text-input {
+  min-width: 200px;
+  padding: var(--size-4-1) var(--size-4-2);
+  font: inherit;
+  color: var(--text-normal);
+  background: var(--input-background);
+  border: 1px solid var(--input-border-color);
+  border-radius: var(--input-radius);
+}
+.fable-text-input.is-mono {
+  font-family: var(--font-monospace);
+  font-size: var(--code-size);
+}
+.fable-text-input:focus {
+  outline: none;
+  border-color: var(--background-modifier-border-focus);
+}
+
+.fable-number-field {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+  overflow: hidden;
+  background: var(--interactive-normal);
+}
+.fable-number-btn {
+  width: 28px;
+  height: 26px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: var(--font-ui-medium);
+  cursor: var(--cursor-link);
+}
+.fable-number-btn:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+.fable-number-value {
+  min-width: 44px;
+  text-align: center;
+  padding: 0 var(--size-4-1);
+  font-variant-numeric: tabular-nums;
+}
+.fable-number-suffix {
+  color: var(--text-faint);
+  margin-left: 2px;
+}
+
+.fable-settings-button {
+  padding: var(--size-4-1) var(--size-4-3);
+  font: inherit;
+  font-size: var(--font-ui-small);
+  color: var(--text-normal);
+  background: var(--interactive-normal);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+  cursor: var(--cursor-link);
+  white-space: nowrap;
+}
+.fable-settings-button:hover {
+  background: var(--interactive-hover);
+}
+.fable-settings-button.mod-cta {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+  border-color: transparent;
+}
+.fable-settings-button.mod-warning {
+  color: var(--text-error);
+  border-color: var(--background-modifier-error);
+}
+
+/* ---- accent -------------------------------------------------------------- */
+.fable-accent {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2);
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.fable-color-input {
+  width: 34px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+  background: transparent;
+  cursor: var(--cursor-link);
+}
+.fable-accent-swatches {
+  display: flex;
+  gap: 4px;
+}
+.fable-swatch {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 50%;
+  cursor: var(--cursor-link);
+}
+.fable-swatch:hover {
+  transform: scale(1.12);
+  border-color: var(--background-modifier-border-hover);
+}
+
+/* ---- excluded files + snippets ------------------------------------------- */
+.fable-excluded,
+.fable-snippets {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4-2);
+}
+.fable-excluded-add,
+.fable-snippets-actions {
+  display: flex;
+  gap: var(--size-4-2);
+}
+.fable-excluded-add .fable-text-input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.fable-excluded-list,
+.fable-snippets-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.fable-excluded-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-4-2);
+  padding: var(--size-4-1) var(--size-4-2);
+  background: var(--background-secondary);
+  border-radius: var(--radius-s);
+}
+.fable-excluded-list code {
+  background: transparent;
+  padding: 0;
+}
+.fable-chip-remove {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: var(--font-ui-medium);
+  line-height: 1;
+  cursor: var(--cursor-link);
+}
+.fable-chip-remove:hover {
+  background: var(--background-modifier-error);
+  color: var(--text-error);
+}
+.fable-snippet-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--size-4-2);
+  background: var(--background-secondary);
+  border-radius: var(--radius-s);
+}
+.fable-snippet-name {
+  font-family: var(--font-monospace);
+  font-size: var(--code-size);
+  color: var(--text-normal);
+}
+.fable-empty-note {
+  font-size: var(--font-ui-smaller);
+  padding: var(--size-4-2) 0;
+}
+
+/* ---- hotkeys + core plugins ---------------------------------------------- */
+.fable-hotkeys,
+.fable-core-plugins {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4-2);
+  padding-top: var(--size-4-2);
+}
+.fable-hotkeys-search {
+  width: 100%;
+  padding: var(--size-4-2) var(--size-4-3);
+  font: inherit;
+  color: var(--text-normal);
+  background: var(--input-background);
+  border: 1px solid var(--input-border-color);
+  border-radius: var(--input-radius);
+}
+.fable-hotkeys-count {
+  font-size: var(--font-ui-smaller);
+}
+.fable-hotkeys-list {
+  display: flex;
+  flex-direction: column;
+}
+.fable-hotkey-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2);
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.fable-hotkey-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px var(--size-4-2);
+  font-size: var(--font-ui-smaller);
+  font-family: var(--font-monospace);
+  color: var(--text-normal);
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+}
+.fable-hotkey-chip.is-blank {
+  color: var(--text-faint);
+  font-family: var(--font-interface);
+  font-style: italic;
+}
+.fable-hotkey-chip.is-conflict {
+  color: var(--text-warning);
+  border-color: var(--text-warning);
+  background: var(--background-modifier-error);
+}
+.fable-hotkey-conflict {
+  font-size: var(--font-ui-smaller);
+}
+.fable-icon-btn {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+  background: var(--interactive-normal);
+  color: var(--text-muted);
+  cursor: var(--cursor-link);
+  line-height: 1;
+}
+.fable-icon-btn:hover {
+  background: var(--interactive-hover);
+  color: var(--text-normal);
+}
+
+/* ---- notice + about ------------------------------------------------------ */
+.fable-notice {
+  padding: var(--size-4-2) var(--size-4-3);
+  font-size: var(--font-ui-smaller);
+  color: var(--text-muted);
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-left: 3px solid var(--interactive-accent);
+  border-radius: var(--radius-s);
+}
+.fable-notice code {
+  font-size: 0.95em;
+}
+.fable-about-hero {
+  padding: var(--size-4-3) 0 var(--size-4-4);
+}
+.fable-about-title {
+  font-size: var(--h2-size);
+  font-weight: var(--h1-weight);
+  color: var(--text-accent);
+}
+.fable-about-tagline {
+  font-size: var(--font-ui-medium);
+  margin-top: 4px;
+}
+.fable-about-copy {
+  font-size: var(--font-ui-small);
+  color: var(--text-normal);
+  line-height: var(--line-height-normal);
+  margin: 0 0 var(--size-4-3);
+}
+.fable-about-copy code {
+  font-size: 0.9em;
+}

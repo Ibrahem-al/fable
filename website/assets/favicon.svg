@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="Fable">
+  <defs>
+    <linearGradient id="fbg" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#a78bff"/>
+      <stop offset="0.55" stop-color="#7c6cf5"/>
+      <stop offset="1" stop-color="#5b46e0"/>
+    </linearGradient>
+  </defs>
+  <!-- app-icon tile -->
+  <rect x="1" y="1" width="30" height="30" rx="7.5" fill="url(#fbg)"/>
+  <!-- open book: two pages with a spine gap; bold enough to read at 16px -->
+  <g fill="#ffffff">
+    <path d="M15.15 11.3 C 11.9 9.5, 8.4 9.35, 5.9 10.15 L 5.9 21.6 C 8.4 20.8, 11.9 20.95, 15.15 22.7 Z" fill-opacity="0.96"/>
+    <path d="M16.85 11.3 C 20.1 9.5, 23.6 9.35, 26.1 10.15 L 26.1 21.6 C 23.6 20.8, 20.1 20.95, 16.85 22.7 Z" fill-opacity="0.82"/>
+  </g>
+  <!-- linked idea-nodes rising from the page corners (wikilink edge) -->
+  <g>
+    <line x1="9.4" y1="8.1" x2="22.6" y2="8.1" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.9" stroke-linecap="round"/>
+    <circle cx="9.4" cy="8.1" r="2.5" fill="#ffffff"/>
+    <circle cx="22.6" cy="8.1" r="2.5" fill="#ffffff"/>
+  </g>
+</svg>

@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Download Fable: Windows installer, portable, and web app</title>
+  <meta name="description" content="Download Fable 1.0.0 for Windows: installer or portable zip, plus the browser web app. Free, local-first, no account. Verify your download with SHA-256 checksums.">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#17171f">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add("js");
+      try {
+        var t = localStorage.getItem("fable-theme");
+        d.setAttribute("data-theme",
+          (t === "light" || t === "dark") ? t :
+          (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"));
+      } catch (e) { d.setAttribute("data-theme", "dark"); }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html" aria-label="Fable home">
+        <img src="assets/logo.svg" alt="" width="30" height="30">
+        <span class="wordmark">Fable</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html#features">Features</a>
+        <a href="index.html#compatibility">Compatibility</a>
+        <a href="index.html#philosophy">Philosophy</a>
+        <a href="docs/index.html">Docs</a>
+      </nav>
+      <div class="nav-right">
+        <button class="icon-btn theme-toggle" data-theme-toggle type="button" aria-pressed="true" aria-label="Switch to light theme">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <a class="btn btn-primary nav-cta-desktop" href="downloads.html" aria-current="page">Download</a>
+        <button class="icon-btn nav-toggle" data-nav-toggle type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="index.html#features">Features</a>
+      <a href="index.html#compatibility">Compatibility</a>
+      <a href="index.html#philosophy">Philosophy</a>
+      <a href="docs/index.html">Docs</a>
+      <hr>
+      <a class="btn btn-primary btn-block" href="#downloads">Jump to downloads</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="section-sm bg-dots" style="position:relative;overflow:hidden">
+      <div class="hero-atmos" aria-hidden="true"><span class="blob blob-1"></span></div>
+      <div class="container center" style="position:relative">
+        <span class="chip chip-mono chip-accent">Version 1.0.0</span>
+        <h1 class="display balance mt-4" style="font-size:clamp(2.4rem,1.6rem+3vw,3.6rem)">Download Fable</h1>
+        <p class="lead mx-auto mt-4">Free for Windows, with a browser web app you can open right now. No account, no sign-up, no strings.</p>
+      </div>
+    </section>
+
+    <!-- Download cards -->
+    <section class="section" id="downloads" style="padding-top:0">
+      <div class="container">
+        <div class="dl-grid" data-reveal-stagger>
+
+          <!-- Installer -->
+          <article class="card dl-card featured">
+            <span class="dl-badge">Recommended</span>
+            <div class="dl-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/></svg></div>
+            <h3>Windows Installer</h3>
+            <p class="dl-sub">Guided setup with Start menu shortcuts and automatic updates. The simplest way in.</p>
+            <div class="dl-meta">
+              <span>v1.0.0</span>
+              <span>.exe</span>
+              <span>3.49 MB</span>
+              <span>64-bit</span>
+            </div>
+            <a class="btn btn-primary btn-block" data-download="installer" href="downloads/Fable-1.0.0-x64-setup.exe" download>
+              Download .exe
+            </a>
+            <p class="dl-note">Windows 10 and 11, 64-bit</p>
+          </article>
+
+          <!-- Portable -->
+          <article class="card dl-card">
+            <div class="dl-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M12 11v5M9.5 13.5 12 16l2.5-2.5"/></svg></div>
+            <h3>Windows Portable</h3>
+            <p class="dl-sub">A self-contained zip. Unpack and run from anywhere, including a USB drive. No install.</p>
+            <div class="dl-meta">
+              <span>v1.0.0</span>
+              <span>.zip</span>
+              <span>4.19 MB</span>
+              <span>64-bit</span>
+            </div>
+            <a class="btn btn-secondary btn-block" data-download="portable" href="downloads/Fable-1.0.0-x64-portable.zip" download>
+              Download .zip
+            </a>
+            <p class="dl-note">Extract anywhere, run Fable.exe</p>
+          </article>
+
+          <!-- Web app -->
+          <article class="card dl-card" id="web-app">
+            <div class="dl-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></div>
+            <h3>Web App</h3>
+            <p class="dl-sub">Try Fable in your browser with a demo vault, or open a local folder. Nothing to install.</p>
+            <div class="dl-meta">
+              <span>v1.0.0</span>
+              <span>Browser</span>
+              <span>No install</span>
+            </div>
+            <a class="btn btn-secondary btn-block" data-download="web" href="demo/index.html">
+              Open web app
+            </a>
+            <p class="dl-note">Chromium, Firefox, or Safari</p>
+          </article>
+        </div>
+
+        <div class="honest mt-10" data-reveal>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+          <p class="muted"><b>macOS and Linux:</b> Fable's core is web-first and cross-platform, so native builds for macOS and Linux are on the roadmap. In the meantime the app is buildable from source on both, and the web app runs anywhere with a modern browser.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- System requirements -->
+    <section class="section divide-top">
+      <div class="container">
+        <div class="section-head">
+          <h2>System requirements</h2>
+          <p>Fable is a lightweight native shell over a web core. It runs comfortably on modest hardware.</p>
+        </div>
+        <ul class="req-list" data-reveal>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 20h8M12 17v3"/></svg><div><b>Operating system.</b> Windows 10 or 11, 64-bit. macOS and Linux from source for now.</div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.3-4.3M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z"/></svg><div><b>Runtime.</b> Microsoft Edge WebView2, already present on current Windows and installed automatically if missing.</div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9zM9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/></svg><div><b>Memory.</b> 4 GB RAM is plenty. Idle memory sits around 251 MB with a vault open, including the shared Windows WebView2 runtime.</div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12H2M5.5 6h13l3 6v5a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-5z"/></svg><div><b>Disk.</b> About 11 MB installed, from a 3.49 MB installer. Your vault lives wherever you keep it.</div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg><div><b>Web app.</b> Any current Chromium browser, Firefox, or Safari. Local folder access uses the File System Access API where available.</div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 8-8M20 12a8 8 0 0 1-8 8"/><path d="M12 4V2M12 22v-2"/></svg><div><b>Network.</b> None required. Fable works fully offline. No account and no telemetry.</div></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Verify your download -->
+    <section class="section divide-top">
+      <div class="container">
+        <div class="section-head">
+          <h2>Verify your download</h2>
+          <p>Every release ships SHA-256 checksums so you can confirm a file is genuine and complete before running it.</p>
+        </div>
+
+        <div class="checksum mb-6" data-reveal>
+          <div class="checksum-row">
+            <span class="file">Fable-1.0.0-x64-setup.exe</span>
+            <span class="hash">sha256: 21ea8be97791a4886f09b669404d3249c35586fa3a7421cee8d89bf8dc9c988e</span>
+          </div>
+          <div class="checksum-row">
+            <span class="file">Fable-1.0.0-x64-portable.zip</span>
+            <span class="hash">sha256: b98cb7823018001e9fc24da587e14bc909e0b9018077f269c33ce767d1525735</span>
+          </div>
+          <div class="checksum-row">
+            <span class="file">fable-web-1.0.0.zip</span>
+            <span class="hash">sha256: 1c3e2144e639e8e9b948a696739a260df07d6f4b77d5ad86696eb342b38562b1</span>
+          </div>
+        </div>
+
+        <p class="muted mb-4" style="font-size:var(--fs-sm)">All three checksums are also published in <a class="inline-link" href="downloads/SHA256SUMS.txt">SHA256SUMS.txt</a>. On Windows, confirm a checksum in PowerShell:</p>
+        <div class="code-block">
+<pre><code><span class="tok-fn">Get-FileHash</span> .\Fable-1.0.0-x64-setup.exe <span class="tok-kw">-Algorithm</span> SHA256
+<span class="tok-c"># Compare the printed hash against the value published above.</span></code></pre>
+        </div>
+        <p class="faint mt-4" style="font-size:var(--fs-xs)">Checksums are published with each build. A signed installer certificate is planned for the first stable release.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="Fable home">
+            <img src="assets/logo.svg" alt="" width="30" height="30">
+            <span class="wordmark">Fable</span>
+          </a>
+          <p>The fast, open home for linked notes. Local-first, plain Markdown, yours to keep.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="index.html#features">Features</a>
+          <a href="index.html#compatibility">Vault compatibility</a>
+          <a href="downloads.html">Downloads</a>
+          <a href="demo/index.html">Web app</a>
+        </div>
+        <div class="footer-col">
+          <h4>Documentation</h4>
+          <a href="docs/index.html">Get started</a>
+          <a href="docs/index.html">Introduction</a>
+          <a href="index.html#philosophy">Philosophy</a>
+        </div>
+        <div class="footer-col">
+          <h4>Platforms</h4>
+          <a href="downloads.html">Windows</a>
+          <div class="soon-item">macOS <span class="chip-soon">Soon</span></div>
+          <div class="soon-item">Linux <span class="chip-soon">Soon</span></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span class="mono">© <span data-year>2026</span> Fable. Local-first. Plain files. Yours.</span>
+        <span class="faint">Fable is an independent app and is not affiliated with Obsidian.md.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/site.js" defer></script>
+</body>
+</html>

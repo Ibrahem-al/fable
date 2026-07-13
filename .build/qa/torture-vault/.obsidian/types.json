@@ -1,0 +1,13 @@
+{
+  "types": {
+    "title": "text",
+    "cast": "multitext",
+    "year": "number",
+    "favorite": "checkbox",
+    "release": "date",
+    "screening": "datetime",
+    "tags": "tags",
+    "aliases": "aliases",
+    "cssclasses": "multitext"
+  }
+}

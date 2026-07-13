@@ -1,0 +1,468 @@
+/* Canvas view — OWNER: W5d canvas. Board chrome, cards, edges, overlays. */
+
+.canvas-view {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  outline: none;
+  background-color: var(--canvas-background);
+  background-image: radial-gradient(var(--canvas-dot-pattern) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: 0 0;
+  cursor: default;
+  user-select: none;
+  touch-action: none;
+}
+.canvas-view.is-space {
+  cursor: grab;
+}
+
+.canvas-world {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+/* -- nodes ------------------------------------------------------------------ */
+
+.canvas-node {
+  position: absolute;
+  box-sizing: border-box;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  background: var(--background-primary);
+  box-shadow: var(--shadow-s);
+  color: var(--text-normal);
+}
+.canvas-node.is-colored {
+  border-color: var(--node-color);
+  box-shadow: 0 0 0 1px var(--node-color);
+}
+.canvas-node.is-selected {
+  border-color: var(--interactive-accent);
+  box-shadow: 0 0 0 2px var(--interactive-accent);
+  z-index: 5;
+}
+
+.canvas-node-content {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+/* text card */
+.canvas-node-text .canvas-node-content {
+  padding: var(--size-4-3);
+  overflow: auto;
+}
+.canvas-text-content {
+  font-size: var(--font-text-size, 15px);
+  line-height: 1.5;
+}
+.canvas-text-content > *:first-child {
+  margin-top: 0;
+}
+.canvas-text-editor {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  resize: none;
+  border: none;
+  outline: none;
+  background: var(--background-primary);
+  color: var(--text-normal);
+  padding: var(--size-4-3);
+  font-family: var(--font-text, inherit);
+  font-size: var(--font-text-size, 15px);
+  line-height: 1.5;
+}
+
+/* file card */
+.canvas-file-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.canvas-file-header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-4-2);
+  padding: var(--size-4-1) var(--size-4-2);
+  border-bottom: 1px solid var(--background-modifier-border);
+  background: var(--background-secondary);
+  font-size: var(--font-ui-small);
+  font-weight: 600;
+  color: var(--text-normal);
+  cursor: pointer;
+}
+.canvas-file-header:hover {
+  background: var(--background-modifier-hover);
+}
+.canvas-file-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.canvas-file-subpath {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+.canvas-file-open {
+  flex: none;
+  color: var(--text-muted);
+}
+.canvas-file-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--size-4-2) var(--size-4-3);
+}
+.canvas-file-embed .markdown-embed,
+.canvas-file-embed .markdown-embed-content {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+.canvas-file-embed .markdown-embed-title {
+  display: none;
+}
+.canvas-file-embed img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* link card */
+.canvas-link-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.canvas-link-header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2);
+  padding: var(--size-4-2) var(--size-4-3);
+  border-bottom: 1px solid var(--background-modifier-border);
+  background: var(--background-secondary);
+  font-weight: 600;
+  color: var(--text-normal);
+}
+.canvas-link-host {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.canvas-link-url {
+  padding: var(--size-4-3);
+  color: var(--text-accent, var(--interactive-accent));
+  word-break: break-all;
+  font-size: var(--font-ui-small);
+}
+
+/* group */
+.canvas-node-group {
+  background: color-mix(in srgb, var(--node-color, var(--background-secondary-alt)) 8%, transparent);
+  border-style: solid;
+  border-color: var(--node-color, var(--background-modifier-border));
+  box-shadow: none;
+}
+.canvas-node-group.is-selected {
+  box-shadow: 0 0 0 2px var(--interactive-accent);
+}
+.canvas-node-group .canvas-node-content {
+  overflow: visible;
+}
+.canvas-group-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translateY(-100%);
+  padding: 2px 8px;
+  max-width: 100%;
+  font-size: var(--font-ui-small);
+  font-weight: 600;
+  color: var(--canvas-card-label-color);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.canvas-group-label.is-editing {
+  transform: translateY(-100%);
+  border: 1px solid var(--interactive-accent);
+  border-radius: var(--radius-s);
+  background: var(--background-primary);
+  color: var(--text-normal);
+  outline: none;
+}
+
+/* -- connection ports ------------------------------------------------------- */
+
+.canvas-ports {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.canvas-port {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  margin: 0;
+  border-radius: 50%;
+  background: var(--interactive-accent);
+  border: 2px solid var(--background-primary);
+  opacity: 0;
+  transition: opacity 0.08s ease;
+  pointer-events: auto;
+  cursor: crosshair;
+  transform-origin: center;
+}
+.canvas-node:hover .canvas-port,
+.canvas-node.is-selected .canvas-port {
+  opacity: 1;
+}
+.canvas-port-top { left: 50%; top: 0; }
+.canvas-port-right { left: 100%; top: 50%; }
+.canvas-port-bottom { left: 50%; top: 100%; }
+.canvas-port-left { left: 0; top: 50%; }
+
+/* -- resize handles --------------------------------------------------------- */
+
+.canvas-handles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.canvas-handle {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: var(--background-primary);
+  border: 1.5px solid var(--interactive-accent);
+  border-radius: 2px;
+  pointer-events: auto;
+  transform-origin: center;
+}
+.canvas-handle-nw { left: 0; top: 0; cursor: nwse-resize; }
+.canvas-handle-n { left: 50%; top: 0; cursor: ns-resize; }
+.canvas-handle-ne { left: 100%; top: 0; cursor: nesw-resize; }
+.canvas-handle-e { left: 100%; top: 50%; cursor: ew-resize; }
+.canvas-handle-se { left: 100%; top: 100%; cursor: nwse-resize; }
+.canvas-handle-s { left: 50%; top: 100%; cursor: ns-resize; }
+.canvas-handle-sw { left: 0; top: 100%; cursor: nesw-resize; }
+.canvas-handle-w { left: 0; top: 50%; cursor: ew-resize; }
+
+/* -- edges ------------------------------------------------------------------ */
+
+.canvas-edges {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+  pointer-events: none;
+  color: var(--text-muted);
+}
+.canvas-edge-line {
+  stroke: currentColor;
+  fill: none;
+  stroke-linecap: round;
+}
+.canvas-edge-arrow {
+  fill: currentColor;
+  stroke: none;
+}
+.canvas-edge-hit {
+  pointer-events: stroke;
+  cursor: pointer;
+}
+.canvas-edge.is-selected {
+  color: var(--interactive-accent);
+}
+.canvas-edge.is-pending {
+  color: var(--interactive-accent);
+}
+
+.canvas-edge-label {
+  position: absolute;
+  transform-origin: center;
+  padding: 1px 6px;
+  border-radius: var(--radius-s);
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  color: var(--text-normal);
+  font-size: var(--font-ui-smaller);
+  white-space: nowrap;
+  pointer-events: auto;
+  cursor: text;
+}
+.canvas-edge-label.is-editing {
+  outline: none;
+  border-color: var(--interactive-accent);
+  min-width: 40px;
+}
+
+/* -- marquee ---------------------------------------------------------------- */
+
+.canvas-marquee {
+  position: absolute;
+  border: 1px solid var(--interactive-accent);
+  background: color-mix(in srgb, var(--interactive-accent) 12%, transparent);
+  pointer-events: none;
+}
+
+/* -- floating controls ------------------------------------------------------ */
+
+.canvas-toolbar,
+.canvas-controls,
+.canvas-selbar {
+  position: absolute;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-1);
+  padding: var(--size-4-1);
+  border-radius: var(--radius-m);
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  box-shadow: var(--shadow-l);
+}
+.canvas-toolbar {
+  left: 50%;
+  bottom: var(--size-4-3);
+  transform: translateX(-50%);
+}
+.canvas-controls {
+  right: var(--size-4-3);
+  bottom: var(--size-4-3);
+}
+.canvas-selbar {
+  left: 50%;
+  top: var(--size-4-3);
+  transform: translateX(-50%);
+}
+.canvas-toolbar button,
+.canvas-controls button,
+.canvas-selbar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: var(--radius-s);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.canvas-toolbar button:hover,
+.canvas-controls button:hover,
+.canvas-selbar button:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+.canvas-controls button.is-active {
+  color: var(--interactive-accent);
+}
+.canvas-toolbar-hint {
+  padding: 0 var(--size-4-2);
+  color: var(--text-faint);
+  font-size: var(--font-ui-smaller);
+}
+.canvas-toolbar-group-icon {
+  width: 15px;
+  height: 13px;
+  border: 1.5px dashed currentColor;
+  border-radius: 3px;
+}
+
+/* selection color swatches */
+.canvas-swatches {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.canvas-swatch {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--background-modifier-border);
+  cursor: pointer;
+  overflow: hidden;
+}
+.canvas-swatch-custom {
+  background: conic-gradient(red, orange, yellow, green, cyan, blue, violet, red);
+  display: inline-flex;
+}
+.canvas-swatch-custom input {
+  position: absolute;
+  inset: -4px;
+  opacity: 0;
+  cursor: pointer;
+}
+.canvas-swatch-none {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--background-primary);
+  color: var(--text-muted);
+}
+.canvas-selbar-sep {
+  width: 1px;
+  height: 20px;
+  background: var(--background-modifier-border);
+  margin: 0 2px;
+}
+
+/* -- help panel ------------------------------------------------------------- */
+
+.canvas-help {
+  position: absolute;
+  right: var(--size-4-3);
+  bottom: calc(var(--size-4-3) + 44px);
+  z-index: 21;
+  width: 320px;
+  max-width: calc(100% - 2 * var(--size-4-3));
+  padding: var(--size-4-3);
+  border-radius: var(--radius-m);
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  box-shadow: var(--shadow-l);
+  font-size: var(--font-ui-small);
+  color: var(--text-normal);
+}
+.canvas-help-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--size-4-2);
+}
+.canvas-help-close {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.canvas-help table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.canvas-help td {
+  padding: 3px 0;
+  vertical-align: top;
+}
+.canvas-help td:first-child {
+  color: var(--text-muted);
+  padding-right: var(--size-4-3);
+  white-space: nowrap;
+}

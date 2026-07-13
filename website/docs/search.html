@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Search: Fable Documentation</title>
+  <meta name="description" content="Full-text search in Fable: boolean logic, quotes, regular expressions, the full set of typed operators, property queries, and embedded live search blocks.">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#17171f">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add("js");
+      try {
+        var t = localStorage.getItem("fable-theme");
+        d.setAttribute("data-theme",
+          (t === "light" || t === "dark") ? t :
+          (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"));
+      } catch (e) { d.setAttribute("data-theme", "dark"); }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="../index.html" aria-label="Fable home">
+        <img src="../assets/logo.svg" alt="" width="30" height="30">
+        <span class="wordmark">Fable</span>
+        <span class="chip chip-mono" style="margin-left:2px">Docs</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../index.html#features">Features</a>
+        <a href="../index.html#compatibility">Compatibility</a>
+        <a href="../index.html#philosophy">Philosophy</a>
+        <a href="index.html" aria-current="page">Docs</a>
+      </nav>
+      <div class="nav-right">
+        <button class="icon-btn theme-toggle" data-theme-toggle type="button" aria-pressed="true" aria-label="Switch to light theme">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <a class="btn btn-primary nav-cta-desktop" href="../downloads.html">Download</a>
+        <button class="icon-btn nav-toggle" data-nav-toggle type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="../index.html#features">Features</a>
+      <a href="../index.html#compatibility">Compatibility</a>
+      <a href="../index.html#philosophy">Philosophy</a>
+      <a href="index.html">Docs</a>
+      <hr>
+      <a class="btn btn-primary btn-block" href="../downloads.html">Download for Windows</a>
+    </div>
+  </header>
+
+  <div class="docs-shell" id="main">
+    <aside class="docs-sidebar" aria-label="Documentation navigation">
+      <div class="docs-search" role="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="search" class="docs-search-input" placeholder="Search the docs" aria-label="Search the documentation" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="docs-search-listbox" aria-autocomplete="list">
+        <span class="kbd" aria-hidden="true">/</span>
+        <div class="docs-search-results" id="docs-search-listbox" role="listbox" hidden></div>
+      </div>
+      <nav class="docs-nav">
+        <div class="docs-group">
+          <div class="grp-title">Getting Started</div>
+          <a href="index.html">Get started</a>
+          <a href="introduction.html">Introduction to Fable</a>
+          <a href="create-open-vault.html">Create or open a vault</a>
+          <a href="interface-tour.html">Tour of the interface</a>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Writing &amp; Formatting</div>
+          <a href="files-folders-attachments.html">Files, folders &amp; attachments</a>
+          <a href="editing-reading-modes.html">Editing &amp; reading modes</a>
+          <a href="basic-formatting.html">Basic formatting syntax</a>
+          <a href="advanced-syntax.html">Advanced syntax</a>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Linking &amp; Organizing</div>
+          <a href="internal-links-embeds.html">Internal links &amp; embeds</a>
+          <a href="backlinks-outgoing.html">Backlinks &amp; outgoing links</a>
+          <a href="tags.html">Tags</a>
+          <a href="properties.html">Properties (frontmatter)</a>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Finding &amp; Navigating</div>
+          <a href="search.html" aria-current="page">Search</a>
+          <a href="quick-switcher-command-palette.html">Quick switcher &amp; palette</a>
+          <a href="panes-tabs-workspaces.html">Panes, tabs &amp; workspaces</a>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Views &amp; Visualization</div>
+          <a href="graph-view.html">Graph view</a>
+          <a href="canvas.html">Canvas</a>
+          <span class="soon-item">Bases <span class="chip-soon">Soon</span></span>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Capture Workflows</div>
+          <a href="daily-notes-templates.html">Daily notes &amp; templates</a>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Customization</div>
+          <a href="appearance-themes-css.html">Appearance, themes &amp; CSS</a>
+          <a href="hotkeys.html">Hotkeys</a>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Plugins &amp; Extensibility</div>
+          <a href="core-plugins.html">Core plugins</a>
+          <span class="soon-item">Community plugins &amp; security <span class="chip-soon">Soon</span></span>
+          <span class="soon-item">Developer reference <span class="chip-soon">Soon</span></span>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Services &amp; Platforms</div>
+          <span class="soon-item">Sync, Publish &amp; mobile <span class="chip-soon">Soon</span></span>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Reference</div>
+          <a href="keyboard-shortcuts.html">Keyboard shortcuts</a>
+          <a href="file-format-reference.html">File format reference</a>
+          <span class="soon-item">Obsidian URI <span class="chip-soon">Soon</span></span>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="docs-content">
+      <article class="docs-article">
+<div class="breadcrumb"><a href="index.html">Docs</a> / Finding &amp; Navigating</div>
+<h1>Search</h1>
+<p class="doc-lead">Fable's search is a small query language. Beyond plain words, you get boolean logic, exact phrases, regular expressions, and a set of typed operators that reach into file names, paths, tags, tasks and properties. This page is the complete reference.</p>
+
+<h2 id="getting-started">Opening search</h2>
+<p>Open the Search pane from the left sidebar, or press <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>F</kbd>. Search covers note content and canvas content, and it reads from the same metadata index that powers backlinks and the graph, so results reflect the parsed structure of your notes, not just raw text.</p>
+<p>Search is case-insensitive by default. Toggle <b>Match case</b> in the search bar to make the whole query case-sensitive, or control it per term with the <code>match-case:</code> and <code>ignore-case:</code> operators below.</p>
+
+<h2 id="boolean">Words, phrases and boolean logic</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Construct</th><th>Meaning</th><th>Example</th></tr></thead>
+  <tbody>
+    <tr><td><code>word</code></td><td>Each bare word must appear. Multiple words are combined with AND.</td><td><code>meeting notes</code></td></tr>
+    <tr><td><code>"exact phrase"</code></td><td>Match the quoted text literally.</td><td><code>"star wars"</code></td></tr>
+    <tr><td><code>OR</code></td><td>Either side matches.</td><td><code>meeting OR call</code></td></tr>
+    <tr><td><code>-</code></td><td>Exclude the following term or group.</td><td><code>meeting -work</code></td></tr>
+    <tr><td><code>( )</code></td><td>Group sub-expressions to set precedence.</td><td><code>meeting (work OR home)</code></td></tr>
+    <tr><td><code>-( )</code></td><td>Exclude a whole group.</td><td><code>meeting -(work home)</code></td></tr>
+  </tbody>
+</table>
+</div>
+<p>Precedence: a space means AND, <code>OR</code> combines the expressions on either side, and <code>-</code> negates the term or group right after it. So <code>meeting work OR home personal</code> reads as <em>(meeting AND work)</em> OR <em>(home AND personal)</em>. Use parentheses whenever you want to be sure.</p>
+
+<h2 id="operators">Typed operators</h2>
+<p>Operators take the form <code>operator:argument</code>. The argument can be a bare word, a quoted phrase, a regular expression, or a parenthesized sub-query such as <code>task:(call OR email)</code>.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Operator</th><th>Matches</th><th>Example</th></tr></thead>
+  <tbody>
+    <tr><td><code>file:</code></td><td>Text in the file name</td><td><code>file:2024-01</code></td></tr>
+    <tr><td><code>path:</code></td><td>Text in the file path</td><td><code>path:"Daily notes/2024"</code></td></tr>
+    <tr><td><code>content:</code></td><td>Note content only, ignoring name and path</td><td><code>content:"happy cat"</code></td></tr>
+    <tr><td><code>tag:</code></td><td>A tag, inline or in properties; the <code>#</code> is optional</td><td><code>tag:#work</code></td></tr>
+    <tr><td><code>line:( )</code></td><td>All terms on the same line</td><td><code>line:(flour sugar)</code></td></tr>
+    <tr><td><code>block:( )</code></td><td>All terms in the same block</td><td><code>block:(dog cat)</code></td></tr>
+    <tr><td><code>section:( )</code></td><td>All terms under the same heading</td><td><code>section:(intro goals)</code></td></tr>
+    <tr><td><code>task:</code></td><td>Text inside any task line</td><td><code>task:call</code></td></tr>
+    <tr><td><code>task-todo:</code></td><td>Text inside an incomplete task</td><td><code>task-todo:call</code></td></tr>
+    <tr><td><code>task-done:</code></td><td>Text inside a completed task</td><td><code>task-done:call</code></td></tr>
+    <tr><td><code>match-case:</code></td><td>Case-sensitive for this term</td><td><code>match-case:NASA</code></td></tr>
+    <tr><td><code>ignore-case:</code></td><td>Case-insensitive for this term</td><td><code>ignore-case:ikea</code></td></tr>
+  </tbody>
+</table>
+</div>
+<p class="table-note">The <code>tag:</code> operator ignores tags written inside code blocks. A parent tag matches its nested children.</p>
+
+<h2 id="properties">Searching properties</h2>
+<p>Query <a class="inline-link" href="properties.html">properties</a> with square brackets.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Form</th><th>Meaning</th><th>Example</th></tr></thead>
+  <tbody>
+    <tr><td><code>[property]</code></td><td>Has the property, any value</td><td><code>[aliases]</code></td></tr>
+    <tr><td><code>[property:value]</code></td><td>Property equals value</td><td><code>[status:Draft]</code></td></tr>
+    <tr><td><code>[property:null]</code></td><td>Present but empty</td><td><code>[aliases:null]</code></td></tr>
+    <tr><td><code>[property:A OR B]</code></td><td>Either value</td><td><code>[status:Draft OR Published]</code></td></tr>
+    <tr><td><code>[property:&lt;n]</code> / <code>[property:&gt;n]</code></td><td>Numeric comparison</td><td><code>[duration:&gt;5]</code></td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="regex">Regular expressions</h2>
+<p>Wrap a pattern in forward slashes to search with JavaScript-flavored regular expressions. Regex combines with operators.</p>
+<div class="code-block">
+<pre><code>/\d{4}-\d{2}-\d{2}/          dates like 2024-01-31
+path:/\d{4}-\d{2}-\d{2}/     dated file paths
+file:/^\d/                   file names that start with a digit</code></pre>
+</div>
+
+<h2 id="combining">Putting it together</h2>
+<p>Operators, boolean logic and regex all compose. A realistic query:</p>
+<div class="code-block">
+<pre><code>tag:#project (path:"Work/" OR path:"Clients/") -task-done: content:"due"</code></pre>
+</div>
+<p>This finds notes tagged <code>#project</code>, under either the <em>Work</em> or <em>Clients</em> folder, that are not completed tasks, and that contain the phrase <em>due</em>.</p>
+
+<h2 id="results">Reading the results</h2>
+<ul class="bullets">
+  <li>Results are <b>grouped by file</b>, and each group collapses and expands.</li>
+  <li>Each match shows a <b>context snippet</b> with your query highlighted; <b>Show more context</b> widens it.</li>
+  <li>A <b>sort dropdown</b> orders results by file name, or by modified or created time, ascending or descending.</li>
+  <li><b>Copy search results</b> produces a Markdown list of the matching files, and any search can be <a class="inline-link" href="quick-switcher-command-palette.html">bookmarked</a>.</li>
+  <li><b>Explain search term</b> shows how Fable parsed your query, which is handy when precedence surprises you.</li>
+</ul>
+
+<h2 id="embedded">Embedded search blocks</h2>
+<p>Drop a live search into a note by fencing a query with the language <code>query</code>. It renders inline and updates as your vault changes.</p>
+<div class="code-block">
+<pre><code>```query
+tag:#todo -task-done:
+```</code></pre>
+</div>
+<p>Embedded queries use the same grammar as the search pane: phrases, boolean logic, every operator, property brackets and regex.</p>
+
+<h2 id="find-replace">Find and replace in a note</h2>
+<p>To search within the note you are editing rather than the whole vault, press <kbd>Ctrl</kbd> <kbd>F</kbd> to open the find panel. It highlights matches and cycles through them with <kbd>Enter</kbd>, and includes replace and replace-all fields for the current note.</p>
+        <nav class="docs-pager" aria-label="Page navigation">
+          <a class="pager-link prev" href="properties.html">
+            <span class="dir">Previous</span>
+            <span class="ttl">Properties (frontmatter)</span>
+          </a>
+          <a class="pager-link next" href="quick-switcher-command-palette.html">
+            <span class="dir">Next</span>
+            <span class="ttl">Quick switcher &amp; palette</span>
+          </a>
+        </nav>
+      </article>
+    </div>
+
+    <nav class="docs-toc" aria-label="On this page">
+      <div class="toc-title">On this page</div>
+      <a href="#getting-started">Opening search</a>
+      <a href="#boolean">Words, phrases and boolean logic</a>
+      <a href="#operators">Typed operators</a>
+      <a href="#properties">Searching properties</a>
+      <a href="#regex">Regular expressions</a>
+      <a href="#combining">Putting it together</a>
+      <a href="#results">Reading the results</a>
+      <a href="#embedded">Embedded search blocks</a>
+      <a href="#find-replace">Find and replace in a note</a>
+    </nav>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../index.html" aria-label="Fable home">
+            <img src="../assets/logo.svg" alt="" width="30" height="30">
+            <span class="wordmark">Fable</span>
+          </a>
+          <p>The fast, open home for linked notes. Local-first, plain Markdown, yours to keep.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="../index.html#features">Features</a>
+          <a href="../index.html#compatibility">Vault compatibility</a>
+          <a href="../downloads.html">Downloads</a>
+        </div>
+        <div class="footer-col">
+          <h4>Documentation</h4>
+          <a href="index.html">Get started</a>
+          <a href="../index.html#philosophy">Philosophy</a>
+        </div>
+        <div class="footer-col">
+          <h4>Platforms</h4>
+          <a href="../downloads.html">Windows</a>
+          <div class="soon-item">macOS <span class="chip-soon">Soon</span></div>
+          <div class="soon-item">Linux <span class="chip-soon">Soon</span></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span class="mono">&copy; <span data-year>2026</span> Fable. Local-first. Plain files. Yours.</span>
+        <span class="faint">Fable is an independent app and is not affiliated with Obsidian.md.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Keyboard shortcuts: Fable Documentation</title>
+  <meta name="description" content="A consolidated cheat sheet of Fable's default keyboard shortcuts across editing, tabs, navigation, search, graph and canvas.">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#17171f">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add("js");
+      try {
+        var t = localStorage.getItem("fable-theme");
+        d.setAttribute("data-theme",
+          (t === "light" || t === "dark") ? t :
+          (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"));
+      } catch (e) { d.setAttribute("data-theme", "dark"); }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="../index.html" aria-label="Fable home">
+        <img src="../assets/logo.svg" alt="" width="30" height="30">
+        <span class="wordmark">Fable</span>
+        <span class="chip chip-mono" style="margin-left:2px">Docs</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../index.html#features">Features</a>
+        <a href="../index.html#compatibility">Compatibility</a>
+        <a href="../index.html#philosophy">Philosophy</a>
+        <a href="index.html" aria-current="page">Docs</a>
+      </nav>
+      <div class="nav-right">
+        <button class="icon-btn theme-toggle" data-theme-toggle type="button" aria-pressed="true" aria-label="Switch to light theme">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <a class="btn btn-primary nav-cta-desktop" href="../downloads.html">Download</a>
+        <button class="icon-btn nav-toggle" data-nav-toggle type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="../index.html#features">Features</a>
+      <a href="../index.html#compatibility">Compatibility</a>
+      <a href="../index.html#philosophy">Philosophy</a>
+      <a href="index.html">Docs</a>
+      <hr>
+      <a class="btn btn-primary btn-block" href="../downloads.html">Download for Windows</a>
+    </div>
+  </header>
+
+  <div class="docs-shell" id="main">
+    <aside class="docs-sidebar" aria-label="Documentation navigation">
+      <div class="docs-search" role="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="search" class="docs-search-input" placeholder="Search the docs" aria-label="Search the documentation" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="docs-search-listbox" aria-autocomplete="list">
+        <span class="kbd" aria-hidden="true">/</span>
+        <div class="docs-search-results" id="docs-search-listbox" role="listbox" hidden></div>
+      </div>
+      <nav class="docs-nav">
+        <div class="docs-group">
+          <div class="grp-title">Getting Started</div>
+          <a href="index.html">Get started</a>
+          <a href="introduction.html">Introduction to Fable</a>
+          <a href="create-open-vault.html">Create or open a vault</a>
+          <a href="interface-tour.html">Tour of the interface</a>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Writing &amp; Formatting</div>
+          <a href="files-folders-attachments.html">Files, folders &amp; attachments</a>
+          <a href="editing-reading-modes.html">Editing &amp; reading modes</a>
+          <a href="basic-formatting.html">Basic formatting syntax</a>
+          <a href="advanced-syntax.html">Advanced syntax</a>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Linking &amp; Organizing</div>
+          <a href="internal-links-embeds.html">Internal links &amp; embeds</a>
+          <a href="backlinks-outgoing.html">Backlinks &amp; outgoing links</a>
+          <a href="tags.html">Tags</a>
+          <a href="properties.html">Properties (frontmatter)</a>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Finding &amp; Navigating</div>
+          <a href="search.html">Search</a>
+          <a href="quick-switcher-command-palette.html">Quick switcher &amp; palette</a>
+          <a href="panes-tabs-workspaces.html">Panes, tabs &amp; workspaces</a>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Views &amp; Visualization</div>
+          <a href="graph-view.html">Graph view</a>
+          <a href="canvas.html">Canvas</a>
+          <span class="soon-item">Bases <span class="chip-soon">Soon</span></span>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Capture Workflows</div>
+          <a href="daily-notes-templates.html">Daily notes &amp; templates</a>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Customization</div>
+          <a href="appearance-themes-css.html">Appearance, themes &amp; CSS</a>
+          <a href="hotkeys.html">Hotkeys</a>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Plugins &amp; Extensibility</div>
+          <a href="core-plugins.html">Core plugins</a>
+          <span class="soon-item">Community plugins &amp; security <span class="chip-soon">Soon</span></span>
+          <span class="soon-item">Developer reference <span class="chip-soon">Soon</span></span>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Services &amp; Platforms</div>
+          <span class="soon-item">Sync, Publish &amp; mobile <span class="chip-soon">Soon</span></span>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Reference</div>
+          <a href="keyboard-shortcuts.html" aria-current="page">Keyboard shortcuts</a>
+          <a href="file-format-reference.html">File format reference</a>
+          <span class="soon-item">Obsidian URI <span class="chip-soon">Soon</span></span>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="docs-content">
+      <article class="docs-article">
+<div class="breadcrumb"><a href="index.html">Docs</a> / Reference</div>
+<h1>Keyboard shortcuts</h1>
+<p class="doc-lead">The default shortcuts, on one page. Every binding here can be changed in <a class="inline-link" href="hotkeys.html">Settings &rarr; Hotkeys</a>. Fable ships on Windows; when the macOS build arrives, <kbd>Cmd</kbd> stands in for <kbd>Ctrl</kbd> unless noted.</p>
+
+<h2 id="editing">Editing and views</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Action</th><th>Shortcut</th></tr></thead>
+  <tbody>
+    <tr><td>Toggle reading / editing view</td><td><kbd>Ctrl</kbd> <kbd>E</kbd></td></tr>
+    <tr><td>Indent / outdent a list item</td><td><kbd>Tab</kbd> / <kbd>Shift</kbd> <kbd>Tab</kbd></td></tr>
+    <tr><td>Line break without a new list item</td><td><kbd>Shift</kbd> <kbd>Enter</kbd></td></tr>
+    <tr><td>Switch Live Preview / Source mode</td><td>Command <b>Toggle Live Preview/Source mode</b> (no default key)</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="navigation">Navigation</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Action</th><th>Shortcut</th></tr></thead>
+  <tbody>
+    <tr><td>Open quick switcher</td><td><kbd>Ctrl</kbd> <kbd>O</kbd></td></tr>
+    <tr><td>Open command palette</td><td><kbd>Ctrl</kbd> <kbd>P</kbd></td></tr>
+    <tr><td>Quick switcher: open in new tab</td><td><kbd>Ctrl</kbd> <kbd>Enter</kbd></td></tr>
+    <tr><td>Quick switcher: force-create note</td><td><kbd>Shift</kbd> <kbd>Enter</kbd></td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="tabs">Tabs</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Action</th><th>Shortcut</th></tr></thead>
+  <tbody>
+    <tr><td>New tab</td><td><kbd>Ctrl</kbd> <kbd>T</kbd></td></tr>
+    <tr><td>Reopen last closed tab</td><td><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>T</kbd></td></tr>
+    <tr><td>Next / previous tab</td><td><kbd>Ctrl</kbd> <kbd>Tab</kbd> / <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>Tab</kbd></td></tr>
+    <tr><td>Go to tab 1 through 8</td><td><kbd>Ctrl</kbd> <kbd>1</kbd> &hellip; <kbd>Ctrl</kbd> <kbd>8</kbd></td></tr>
+    <tr><td>Go to the last tab</td><td><kbd>Ctrl</kbd> <kbd>9</kbd></td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="opening-links">Opening links</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Result</th><th>Shortcut</th></tr></thead>
+  <tbody>
+    <tr><td>Open link in a new tab</td><td><kbd>Ctrl</kbd> + click</td></tr>
+    <tr><td>Open link in a new split</td><td><kbd>Ctrl</kbd> <kbd>Alt</kbd> + click</td></tr>
+    <tr><td>Open link in a new window</td><td><kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Shift</kbd> + click</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="search-keys">Search</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Action</th><th>Shortcut</th></tr></thead>
+  <tbody>
+    <tr><td>Search in all files</td><td><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>F</kbd></td></tr>
+    <tr><td>Find and replace in current note</td><td><kbd>Ctrl</kbd> <kbd>F</kbd></td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="graph-keys">Graph</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Action</th><th>Shortcut</th></tr></thead>
+  <tbody>
+    <tr><td>Zoom</td><td>Scroll, or <kbd>+</kbd> / <kbd>-</kbd></td></tr>
+    <tr><td>Pan</td><td>Drag, or arrow keys (<kbd>Shift</kbd> + arrows is faster)</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="canvas-keys">Canvas</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Action</th><th>Shortcut</th></tr></thead>
+  <tbody>
+    <tr><td>Select all</td><td><kbd>Ctrl</kbd> <kbd>A</kbd></td></tr>
+    <tr><td>Duplicate</td><td><kbd>Alt</kbd> + drag</td></tr>
+    <tr><td>Constrain drag to one axis</td><td><kbd>Shift</kbd> + drag</td></tr>
+    <tr><td>Disable snapping</td><td>Hold <kbd>Space</kbd> while dragging</td></tr>
+    <tr><td>Pan</td><td><kbd>Space</kbd> + drag, middle-mouse drag, or scroll</td></tr>
+    <tr><td>Zoom</td><td><kbd>Ctrl</kbd> + scroll</td></tr>
+    <tr><td>Zoom to fit all / to selection</td><td><kbd>Shift</kbd> <kbd>1</kbd> / <kbd>Shift</kbd> <kbd>2</kbd></td></tr>
+    <tr><td>Delete card or edge</td><td><kbd>Backspace</kbd> or <kbd>Delete</kbd></td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="callout">
+  <div class="co-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>Everything is remappable</div>
+  <p>Commands without a default, such as toggling the sidebars or switching Live Preview and Source mode, are one visit to <a class="inline-link" href="hotkeys.html">Settings &rarr; Hotkeys</a> away from having whatever key you like.</p>
+</div>
+        <nav class="docs-pager" aria-label="Page navigation">
+          <a class="pager-link prev" href="core-plugins.html">
+            <span class="dir">Previous</span>
+            <span class="ttl">Core plugins</span>
+          </a>
+          <a class="pager-link next" href="file-format-reference.html">
+            <span class="dir">Next</span>
+            <span class="ttl">File format reference</span>
+          </a>
+        </nav>
+      </article>
+    </div>
+
+    <nav class="docs-toc" aria-label="On this page">
+      <div class="toc-title">On this page</div>
+      <a href="#editing">Editing and views</a>
+      <a href="#navigation">Navigation</a>
+      <a href="#tabs">Tabs</a>
+      <a href="#opening-links">Opening links</a>
+      <a href="#search-keys">Search</a>
+      <a href="#graph-keys">Graph</a>
+      <a href="#canvas-keys">Canvas</a>
+    </nav>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../index.html" aria-label="Fable home">
+            <img src="../assets/logo.svg" alt="" width="30" height="30">
+            <span class="wordmark">Fable</span>
+          </a>
+          <p>The fast, open home for linked notes. Local-first, plain Markdown, yours to keep.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="../index.html#features">Features</a>
+          <a href="../index.html#compatibility">Vault compatibility</a>
+          <a href="../downloads.html">Downloads</a>
+        </div>
+        <div class="footer-col">
+          <h4>Documentation</h4>
+          <a href="index.html">Get started</a>
+          <a href="../index.html#philosophy">Philosophy</a>
+        </div>
+        <div class="footer-col">
+          <h4>Platforms</h4>
+          <a href="../downloads.html">Windows</a>
+          <div class="soon-item">macOS <span class="chip-soon">Soon</span></div>
+          <div class="soon-item">Linux <span class="chip-soon">Soon</span></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span class="mono">&copy; <span data-year>2026</span> Fable. Local-first. Plain files. Yours.</span>
+        <span class="faint">Fable is an independent app and is not affiliated with Obsidian.md.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/site.js" defer></script>
+</body>
+</html>

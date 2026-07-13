@@ -1,0 +1,20 @@
+{
+  "collapse-filter": false,
+  "search": "",
+  "showTags": true,
+  "showAttachments": false,
+  "hideUnresolved": false,
+  "showOrphans": true,
+  "colorGroups": [
+    {
+      "query": "tag:#basics",
+      "color": {
+        "a": 1,
+        "rgb": 13193952
+      }
+    }
+  ],
+  "scale": 1,
+  "close": true,
+  "fableUnknownGraphKey": 7
+}

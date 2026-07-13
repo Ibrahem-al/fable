@@ -1,0 +1,470 @@
+/* =============================================================================
+   Fable design tokens — INTEGRATOR-OWNED (see .build/MODULES.md).
+   Builders consume var(--token); they do NOT hard-code colors and do NOT edit
+   this file. New tokens are requested through the integrator.
+
+   Contract (digest-ecosystem §3): the app root (<body>) always carries exactly
+   one of .theme-light / .theme-dark. Tokens are defined per mode; user themes
+   (.obsidian/themes/<name>/theme.css) and snippets override these variables.
+   Category layout mirrors Obsidian's six documented groups:
+   Foundations / Components / Editor / Plugins / Window (+ Publish, out of scope).
+   ========================================================================== */
+
+/* ---------------------------------------------------------------------------
+   Mode-independent foundations
+   ------------------------------------------------------------------------- */
+:root {
+  /* Accent — Fable brand default: violet-indigo. Exposed as HSL components so
+     the user's accent choice flows into every derived token (Obsidian model). */
+  --accent-h: 254;
+  --accent-s: 82%;
+  --accent-l: 68%;
+
+  /* Typography */
+  --font-interface-theme: -apple-system, BlinkMacSystemFont, "Segoe UI Variable", "Segoe UI", Roboto, Inter, Ubuntu, sans-serif;
+  --font-text-theme: var(--font-interface-theme);
+  --font-monospace-theme: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, "SF Mono", Menlo, monospace;
+  --font-interface: var(--font-interface-theme);
+  --font-text: var(--font-text-theme);
+  --font-monospace: var(--font-monospace-theme);
+
+  --font-text-size: 16px;
+  --font-ui-smaller: 12px;
+  --font-ui-small: 13px;
+  --font-ui-medium: 15px;
+  --font-ui-large: 20px;
+
+  --font-thin: 100;
+  --font-extralight: 200;
+  --font-light: 300;
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+
+  --line-height-normal: 1.5;
+  --line-height-tight: 1.3;
+
+  /* Headings (em-relative to editor font size) */
+  --h1-size: 1.802em;
+  --h2-size: 1.602em;
+  --h3-size: 1.424em;
+  --h4-size: 1.266em;
+  --h5-size: 1.125em;
+  --h6-size: 1em;
+  --h1-weight: 700;
+  --h2-weight: 650;
+  --h3-weight: 600;
+  --h4-weight: 600;
+  --h5-weight: 600;
+  --h6-weight: 600;
+  --h1-line-height: 1.2;
+  --heading-spacing: 2.5em;
+
+  /* Radiuses */
+  --radius-s: 4px;
+  --radius-m: 8px;
+  --radius-l: 12px;
+  --radius-xl: 16px;
+
+  /* Spacing scale (4px base, Obsidian-style --size-4-N = N*4px) */
+  --size-2-1: 2px;
+  --size-2-2: 4px;
+  --size-2-3: 6px;
+  --size-4-1: 4px;
+  --size-4-2: 8px;
+  --size-4-3: 12px;
+  --size-4-4: 16px;
+  --size-4-5: 20px;
+  --size-4-6: 24px;
+  --size-4-8: 32px;
+  --size-4-9: 36px;
+  --size-4-12: 48px;
+  --size-4-16: 64px;
+
+  /* Borders */
+  --border-width: 1px;
+
+  /* Icons */
+  --icon-xs: 14px;
+  --icon-s: 16px;
+  --icon-m: 18px;
+  --icon-l: 20px;
+  --icon-xl: 28px;
+  --icon-stroke: 1.75px;
+
+  /* Layers (z-index) */
+  --layer-cover: 5;
+  --layer-sidedock: 10;
+  --layer-status-bar: 15;
+  --layer-popover: 30;
+  --layer-slides: 45;
+  --layer-modal: 50;
+  --layer-menu: 65;
+  --layer-tooltip: 70;
+  --layer-dragged-item: 80;
+  --layer-notice: 100;
+
+  /* Cursor */
+  --cursor: default;
+  --cursor-link: pointer;
+
+  /* Workspace geometry */
+  --ribbon-width: 44px;
+  --sidebar-left-width: 280px;
+  --sidebar-right-width: 300px;
+  --status-bar-height: 26px;
+  --tab-height: 36px;
+  --view-header-height: 40px;
+  --file-line-width: 700px; /* readable line length */
+
+  /* Canvas preset colors (JSON Canvas "1".."6") as R,G,B triples */
+  --canvas-color-1: 255, 105, 97;   /* red */
+  --canvas-color-2: 255, 168, 76;   /* orange */
+  --canvas-color-3: 245, 216, 87;   /* yellow */
+  --canvas-color-4: 118, 208, 133;  /* green */
+  --canvas-color-5: 84, 209, 222;   /* cyan */
+  --canvas-color-6: 175, 134, 255;  /* purple */
+
+  /* Callout type colors as R,G,B triples (consumed as rgb(var(--callout-color))) */
+  --callout-note: 137, 122, 244;
+  --callout-abstract: 84, 209, 222;
+  --callout-info: 84, 164, 255;
+  --callout-todo: 84, 164, 255;
+  --callout-tip: 84, 209, 222;
+  --callout-success: 118, 208, 133;
+  --callout-question: 245, 216, 87;
+  --callout-warning: 255, 168, 76;
+  --callout-failure: 255, 105, 97;
+  --callout-danger: 255, 105, 97;
+  --callout-bug: 255, 105, 97;
+  --callout-example: 175, 134, 255;
+  --callout-quote: 158, 158, 174;
+  --callout-border-width: 1px;
+  --callout-border-opacity: 0.25;
+  --callout-padding: var(--size-4-3) var(--size-4-3) var(--size-4-3) var(--size-4-6);
+  --callout-radius: var(--radius-s);
+  --callout-title-size: inherit;
+  --callout-title-weight: var(--font-semibold);
+}
+
+/* ---------------------------------------------------------------------------
+   Dark mode (Fable default) — violet-tinted near-black
+   ------------------------------------------------------------------------- */
+.theme-dark {
+  color-scheme: dark;
+
+  /* Foundations: colors */
+  --background-primary: #17171f;
+  --background-primary-alt: #12121a;
+  --background-secondary: #1d1d28;
+  --background-secondary-alt: #14141d;
+  --background-modifier-hover: rgba(160, 160, 200, 0.075);
+  --background-modifier-active-hover: hsla(var(--accent-h), 25%, 35%, 0.25);
+  --background-modifier-border: #2c2c3a;
+  --background-modifier-border-hover: #3b3b4d;
+  --background-modifier-border-focus: hsl(var(--accent-h), 40%, 45%);
+  --background-modifier-error: rgba(255, 105, 97, 0.16);
+  --background-modifier-error-hover: rgba(255, 105, 97, 0.28);
+  --background-modifier-success: rgba(118, 208, 133, 0.16);
+  --background-modifier-message: rgba(10, 10, 16, 0.95);
+  --background-modifier-form-field: #12121a;
+  --background-modifier-cover: rgba(6, 6, 12, 0.75);
+
+  --text-normal: #dcdde8;
+  --text-muted: #9a9ab2;
+  --text-faint: #63637a;
+  --text-on-accent: #ffffff;
+  --text-on-accent-inverted: #0b0b12;
+  --text-error: #ff6961;
+  --text-warning: #ffa84c;
+  --text-success: #76d085;
+  --text-accent: hsl(var(--accent-h), var(--accent-s), calc(var(--accent-l) + 6%));
+  --text-accent-hover: hsl(var(--accent-h), var(--accent-s), calc(var(--accent-l) + 12%));
+  --text-selection: hsla(var(--accent-h), 60%, 45%, 0.35);
+  --text-highlight-bg: rgba(245, 216, 87, 0.22);
+
+  --interactive-normal: #24242f;
+  --interactive-hover: #2b2b39;
+  --interactive-accent: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+  --interactive-accent-hsl: var(--accent-h), var(--accent-s), var(--accent-l);
+  --interactive-accent-hover: hsl(var(--accent-h), var(--accent-s), calc(var(--accent-l) + 5%));
+
+  --shadow-s: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-m: 0 4px 14px rgba(0, 0, 0, 0.45);
+  --shadow-l: 0 10px 40px rgba(0, 0, 0, 0.55);
+
+  /* Components */
+  --titlebar-background: var(--background-secondary-alt);
+  --titlebar-background-focused: var(--background-secondary-alt);
+  --titlebar-text-color: var(--text-muted);
+  --modal-background: var(--background-primary);
+  --modal-border-color: var(--background-modifier-border);
+  --modal-radius: var(--radius-l);
+  --popover-background: #1f1f2b;
+  --popover-border-color: var(--background-modifier-border);
+  --menu-background: #1f1f2b;
+  --menu-border-color: var(--background-modifier-border);
+  --tooltip-background: #2b2b39;
+  --tooltip-text-color: var(--text-normal);
+  --slider-track-background: #333342;
+  --slider-thumb-background: var(--text-muted);
+  --toggle-background: #333342;
+  --toggle-thumb-color: #c9c9db;
+  --checkbox-color: var(--interactive-accent);
+  --checkbox-color-hover: var(--interactive-accent-hover);
+  --checkbox-border-color: #55556b;
+  --checkbox-radius: var(--radius-s);
+  --input-background: var(--background-modifier-form-field);
+  --input-radius: var(--radius-s);
+  --input-border-color: var(--background-modifier-border);
+
+  /* Editor */
+  --inline-title-color: var(--text-normal);
+  --inline-title-size: var(--h1-size);
+  --code-background: #12121b;
+  --code-normal: #c7c8d8;
+  --code-comment: var(--text-faint);
+  --code-keyword: #c792ea;
+  --code-function: #82aaff;
+  --code-string: #c3e88d;
+  --code-value: #f78c6c;
+  --code-size: 0.875em;
+  --blockquote-border-color: hsl(var(--accent-h), 30%, 40%);
+  --blockquote-border-thickness: 2px;
+  --blockquote-color: var(--text-muted);
+  --embed-border-left: 2px solid var(--interactive-accent);
+  --embed-background: var(--background-primary-alt);
+  --embed-padding: var(--size-4-2) var(--size-4-4);
+  --link-color: var(--text-accent);
+  --link-color-hover: var(--text-accent-hover);
+  --link-decoration: none;
+  --link-decoration-hover: underline;
+  --link-unresolved-color: hsla(var(--accent-h), 40%, 70%, 0.55);
+  --link-unresolved-opacity: 0.7;
+  --link-external-color: var(--text-accent);
+  --hr-color: var(--background-modifier-border);
+  --hr-thickness: 2px;
+  --list-indent: 2em;
+  --list-spacing: 0.075em;
+  --list-marker-color: var(--text-faint);
+  --indentation-guide-color: rgba(154, 154, 178, 0.15);
+  --indentation-guide-color-active: rgba(154, 154, 178, 0.35);
+  --table-border-color: var(--background-modifier-border);
+  --table-header-background: var(--background-secondary);
+  --table-row-alt-background: rgba(160, 160, 200, 0.03);
+  --tag-background: hsla(var(--accent-h), 45%, 50%, 0.14);
+  --tag-background-hover: hsla(var(--accent-h), 45%, 50%, 0.24);
+  --tag-color: var(--text-accent);
+  --tag-radius: 2em;
+  --tag-size: 0.85em;
+  --frontmatter-background: var(--background-primary-alt);
+  --properties-label-color: var(--text-muted);
+  --metadata-label-width: 9em;
+  --footnote-size: var(--font-ui-small);
+
+  /* Plugins */
+  --canvas-background: var(--background-primary-alt);
+  --canvas-card-label-color: var(--text-faint);
+  --canvas-dot-pattern: #2c2c3a;
+  --graph-node: #a3a3c2;
+  --graph-node-focused: var(--interactive-accent);
+  --graph-node-tag: #54d1de;
+  --graph-node-attachment: #76d085;
+  --graph-node-unresolved: #4a4a5e;
+  --graph-line: #2e2e3e;
+  --graph-line-highlight: hsl(var(--accent-h), 50%, 45%);
+  --graph-text: var(--text-muted);
+  --nav-item-color: var(--text-muted);
+  --nav-item-color-hover: var(--text-normal);
+  --nav-item-color-active: var(--text-normal);
+  --nav-item-background-hover: var(--background-modifier-hover);
+  --nav-item-background-active: hsla(var(--accent-h), 30%, 45%, 0.22);
+  --nav-item-weight-active: var(--font-medium);
+  --nav-indentation-guide-color: var(--indentation-guide-color);
+  --nav-collapse-icon-color: var(--text-faint);
+  --search-result-background: var(--background-primary-alt);
+  --search-result-file-title-color: var(--text-normal);
+  --search-result-snippet-color: var(--text-muted);
+
+  /* Window */
+  --divider-color: var(--background-modifier-border);
+  --divider-color-hover: var(--interactive-accent);
+  --divider-width: 1px;
+  --divider-width-hover: 3px;
+  --ribbon-background: var(--background-secondary-alt);
+  --ribbon-icon-color: var(--text-muted);
+  --ribbon-icon-color-hover: var(--text-normal);
+  --status-bar-background: var(--background-secondary-alt);
+  --status-bar-border-color: var(--divider-color);
+  --status-bar-text-color: var(--text-muted);
+  --status-bar-font-size: var(--font-ui-smaller);
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: rgba(160, 160, 200, 0.18);
+  --scrollbar-active-thumb-bg: rgba(160, 160, 200, 0.35);
+  --tab-background-active: var(--background-primary);
+  --tab-text-color: var(--text-muted);
+  --tab-text-color-active: var(--text-normal);
+  --tab-container-background: var(--background-secondary-alt);
+  --tab-outline-color: var(--divider-color);
+  --tab-curve: 6px;
+  --workspace-background-translucent: rgba(23, 23, 31, 0.6);
+}
+
+/* ---------------------------------------------------------------------------
+   Light mode
+   ------------------------------------------------------------------------- */
+.theme-light {
+  color-scheme: light;
+
+  --background-primary: #ffffff;
+  --background-primary-alt: #f7f7fb;
+  --background-secondary: #f2f2f8;
+  --background-secondary-alt: #ececf4;
+  --background-modifier-hover: rgba(60, 60, 110, 0.06);
+  --background-modifier-active-hover: hsla(var(--accent-h), 60%, 60%, 0.15);
+  --background-modifier-border: #e0e0ec;
+  --background-modifier-border-hover: #cfcfe0;
+  --background-modifier-border-focus: hsl(var(--accent-h), 55%, 65%);
+  --background-modifier-error: rgba(216, 58, 49, 0.1);
+  --background-modifier-error-hover: rgba(216, 58, 49, 0.2);
+  --background-modifier-success: rgba(38, 158, 62, 0.12);
+  --background-modifier-message: rgba(20, 20, 30, 0.95);
+  --background-modifier-form-field: #ffffff;
+  --background-modifier-cover: rgba(240, 240, 248, 0.7);
+
+  --text-normal: #1e1e2c;
+  --text-muted: #5e5e74;
+  --text-faint: #9a9ab0;
+  --text-on-accent: #ffffff;
+  --text-on-accent-inverted: #0b0b12;
+  --text-error: #d83a31;
+  --text-warning: #b45309;
+  --text-success: #269e3e;
+  --text-accent: hsl(var(--accent-h), calc(var(--accent-s) - 15%), calc(var(--accent-l) - 20%));
+  --text-accent-hover: hsl(var(--accent-h), calc(var(--accent-s) - 10%), calc(var(--accent-l) - 28%));
+  --text-selection: hsla(var(--accent-h), 70%, 75%, 0.45);
+  --text-highlight-bg: rgba(255, 213, 0, 0.3);
+
+  --interactive-normal: #f4f4f9;
+  --interactive-hover: #ebebf3;
+  --interactive-accent: hsl(var(--accent-h), calc(var(--accent-s) - 12%), calc(var(--accent-l) - 10%));
+  --interactive-accent-hsl: var(--accent-h), var(--accent-s), var(--accent-l);
+  --interactive-accent-hover: hsl(var(--accent-h), calc(var(--accent-s) - 12%), calc(var(--accent-l) - 16%));
+
+  --shadow-s: 0 1px 2px rgba(20, 20, 40, 0.08);
+  --shadow-m: 0 4px 14px rgba(20, 20, 40, 0.1);
+  --shadow-l: 0 10px 40px rgba(20, 20, 40, 0.14);
+
+  --titlebar-background: var(--background-secondary-alt);
+  --titlebar-background-focused: var(--background-secondary-alt);
+  --titlebar-text-color: var(--text-muted);
+  --modal-background: var(--background-primary);
+  --modal-border-color: var(--background-modifier-border);
+  --modal-radius: var(--radius-l);
+  --popover-background: #ffffff;
+  --popover-border-color: var(--background-modifier-border);
+  --menu-background: #ffffff;
+  --menu-border-color: var(--background-modifier-border);
+  --tooltip-background: #2b2b39;
+  --tooltip-text-color: #f0f0f8;
+  --slider-track-background: #dcdce8;
+  --slider-thumb-background: #8a8aa0;
+  --toggle-background: #d4d4e2;
+  --toggle-thumb-color: #ffffff;
+  --checkbox-color: var(--interactive-accent);
+  --checkbox-color-hover: var(--interactive-accent-hover);
+  --checkbox-border-color: #b8b8cc;
+  --checkbox-radius: var(--radius-s);
+  --input-background: var(--background-modifier-form-field);
+  --input-radius: var(--radius-s);
+  --input-border-color: var(--background-modifier-border);
+
+  --inline-title-color: var(--text-normal);
+  --inline-title-size: var(--h1-size);
+  --code-background: #f4f4f9;
+  --code-normal: #383a52;
+  --code-comment: var(--text-faint);
+  --code-keyword: #7c4dbe;
+  --code-function: #2f6fd0;
+  --code-string: #3d8a3d;
+  --code-value: #c05621;
+  --code-size: 0.875em;
+  --blockquote-border-color: hsl(var(--accent-h), 45%, 70%);
+  --blockquote-border-thickness: 2px;
+  --blockquote-color: var(--text-muted);
+  --embed-border-left: 2px solid var(--interactive-accent);
+  --embed-background: var(--background-primary-alt);
+  --embed-padding: var(--size-4-2) var(--size-4-4);
+  --link-color: var(--text-accent);
+  --link-color-hover: var(--text-accent-hover);
+  --link-decoration: none;
+  --link-decoration-hover: underline;
+  --link-unresolved-color: hsla(var(--accent-h), 35%, 45%, 0.6);
+  --link-unresolved-opacity: 0.7;
+  --link-external-color: var(--text-accent);
+  --hr-color: var(--background-modifier-border);
+  --hr-thickness: 2px;
+  --list-indent: 2em;
+  --list-spacing: 0.075em;
+  --list-marker-color: var(--text-faint);
+  --indentation-guide-color: rgba(94, 94, 116, 0.15);
+  --indentation-guide-color-active: rgba(94, 94, 116, 0.35);
+  --table-border-color: var(--background-modifier-border);
+  --table-header-background: var(--background-secondary);
+  --table-row-alt-background: rgba(60, 60, 110, 0.025);
+  --tag-background: hsla(var(--accent-h), 60%, 60%, 0.12);
+  --tag-background-hover: hsla(var(--accent-h), 60%, 60%, 0.2);
+  --tag-color: var(--text-accent);
+  --tag-radius: 2em;
+  --tag-size: 0.85em;
+  --frontmatter-background: var(--background-primary-alt);
+  --properties-label-color: var(--text-muted);
+  --metadata-label-width: 9em;
+  --footnote-size: var(--font-ui-small);
+
+  --canvas-background: var(--background-primary-alt);
+  --canvas-card-label-color: var(--text-faint);
+  --canvas-dot-pattern: #dcdce8;
+  --graph-node: #6a6a88;
+  --graph-node-focused: var(--interactive-accent);
+  --graph-node-tag: #0e8f9d;
+  --graph-node-attachment: #269e3e;
+  --graph-node-unresolved: #c2c2d4;
+  --graph-line: #e2e2ee;
+  --graph-line-highlight: hsl(var(--accent-h), 55%, 65%);
+  --graph-text: var(--text-muted);
+  --nav-item-color: var(--text-muted);
+  --nav-item-color-hover: var(--text-normal);
+  --nav-item-color-active: var(--text-normal);
+  --nav-item-background-hover: var(--background-modifier-hover);
+  --nav-item-background-active: hsla(var(--accent-h), 55%, 60%, 0.16);
+  --nav-item-weight-active: var(--font-medium);
+  --nav-indentation-guide-color: var(--indentation-guide-color);
+  --nav-collapse-icon-color: var(--text-faint);
+  --search-result-background: var(--background-primary-alt);
+  --search-result-file-title-color: var(--text-normal);
+  --search-result-snippet-color: var(--text-muted);
+
+  --divider-color: var(--background-modifier-border);
+  --divider-color-hover: var(--interactive-accent);
+  --divider-width: 1px;
+  --divider-width-hover: 3px;
+  --ribbon-background: var(--background-secondary-alt);
+  --ribbon-icon-color: var(--text-muted);
+  --ribbon-icon-color-hover: var(--text-normal);
+  --status-bar-background: var(--background-secondary-alt);
+  --status-bar-border-color: var(--divider-color);
+  --status-bar-text-color: var(--text-muted);
+  --status-bar-font-size: var(--font-ui-smaller);
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: rgba(60, 60, 110, 0.18);
+  --scrollbar-active-thumb-bg: rgba(60, 60, 110, 0.35);
+  --tab-background-active: var(--background-primary);
+  --tab-text-color: var(--text-muted);
+  --tab-text-color-active: var(--text-normal);
+  --tab-container-background: var(--background-secondary-alt);
+  --tab-outline-color: var(--divider-color);
+  --tab-curve: 6px;
+  --workspace-background-translucent: rgba(255, 255, 255, 0.6);
+}

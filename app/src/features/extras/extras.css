@@ -1,0 +1,198 @@
+/* Core-plugin extras styles — OWNER: W5g extras (extend freely).
+   Consumes ONLY design tokens from src/styles/tokens.css. Reuses the shell's
+   .fable-nav-item / .fable-pane-header / .fable-icon-btn primitives. */
+
+/* -- Bookmarks view -------------------------------------------------------- */
+
+.fable-bookmarks-view {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.fable-bookmark-item {
+  position: relative;
+}
+.fable-bookmark-item.is-group {
+  color: var(--nav-item-color);
+  font-weight: var(--font-medium);
+}
+
+.fable-bookmark-icon {
+  flex: none;
+  color: var(--text-faint);
+}
+
+.fable-bookmark-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fable-bookmark-more {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-faint);
+  border-radius: var(--radius-s);
+  opacity: 0;
+}
+.fable-bookmark-item:hover .fable-bookmark-more {
+  opacity: 1;
+}
+.fable-bookmark-more:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.fable-icon-btn.is-active {
+  color: var(--text-accent);
+}
+
+.fable-bookmarks-empty {
+  padding: var(--size-4-3);
+  font-size: var(--font-ui-small);
+  line-height: var(--line-height-normal);
+}
+
+/* Self-contained context menu (features don't import the shell menu layer). */
+.fable-bookmark-menu {
+  position: fixed;
+  z-index: var(--layer-menu);
+  min-width: 168px;
+  padding: var(--size-2-2);
+  background: var(--menu-background);
+  border: 1px solid var(--menu-border-color);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-l);
+}
+.fable-bookmark-menu-item {
+  display: block;
+  width: 100%;
+  text-align: start;
+  padding: var(--size-2-2) var(--size-4-2);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-s);
+  color: var(--text-normal);
+  font-size: var(--font-ui-small);
+  cursor: var(--cursor-link);
+}
+.fable-bookmark-menu-item:hover {
+  background: var(--background-modifier-hover);
+}
+.fable-bookmark-menu-item.is-danger {
+  color: var(--text-error);
+}
+
+/* -- Template chooser (switcher-style suggest modal) ----------------------- */
+
+.fable-suggest-modal {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.fable-suggest-input {
+  width: 100%;
+  padding: var(--size-4-3) var(--size-4-4);
+  font-size: var(--font-ui-medium);
+  color: var(--text-normal);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--background-modifier-border);
+  outline: none;
+}
+
+.fable-suggest-list {
+  overflow-y: auto;
+  padding: var(--size-4-2);
+}
+
+.fable-suggest-item {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2);
+  width: 100%;
+  text-align: start;
+  padding: var(--size-4-2) var(--size-4-3);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-s);
+  color: var(--text-normal);
+  cursor: var(--cursor-link);
+}
+.fable-suggest-item.is-selected {
+  background: var(--background-modifier-hover);
+}
+.fable-suggest-icon {
+  flex: none;
+  color: var(--text-faint);
+}
+.fable-suggest-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fable-suggest-title mark {
+  background: transparent;
+  color: var(--text-accent);
+  font-weight: var(--font-semibold);
+}
+.fable-suggest-note {
+  flex: none;
+  font-size: var(--font-ui-smaller);
+  color: var(--text-faint);
+}
+.fable-suggest-empty {
+  padding: var(--size-4-4);
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  line-height: var(--line-height-normal);
+}
+
+/* -- Page preview popover -------------------------------------------------- */
+
+.fable-page-preview {
+  position: fixed;
+  z-index: var(--layer-popover);
+  left: 0;
+  top: 0;
+  width: max-content;
+  max-width: 480px;
+  max-height: 360px;
+  overflow-y: auto;
+  padding: var(--size-4-3) var(--size-4-4);
+  background: var(--popover-background);
+  border: 1px solid var(--popover-border-color);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-l);
+  color: var(--text-normal);
+  font-size: var(--font-ui-small);
+  line-height: var(--line-height-normal);
+}
+.fable-page-preview.is-empty {
+  color: var(--text-muted);
+  font-style: italic;
+}
+.fable-page-preview-content {
+  font-size: var(--font-text-size);
+}
+/* Tame the excerpt: no runaway top margin, sane media sizing. */
+.fable-page-preview-content > :first-child {
+  margin-top: 0;
+}
+.fable-page-preview-content img {
+  max-width: 100%;
+  height: auto;
+}

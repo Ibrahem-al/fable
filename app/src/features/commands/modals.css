@@ -1,0 +1,307 @@
+/* Command palette + quick switcher + hotkeys tab — OWNER: W5f commands.
+   Consumes design tokens only (styles/tokens.css); no hard-coded colors. */
+
+/* Prompt-style modals fill the shared .fable-modal shell edge-to-edge. */
+.fable-modal:has(.fable-prompt) {
+  padding: 0;
+  min-width: 620px;
+  max-width: 640px;
+  width: 640px;
+  overflow: hidden;
+}
+
+.fable-prompt {
+  display: flex;
+  flex-direction: column;
+  max-height: 60vh;
+}
+
+.fable-prompt-input-wrap {
+  padding: var(--size-4-2) var(--size-4-4);
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.fable-prompt-input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text-normal);
+  font-family: var(--font-interface);
+  font-size: var(--font-ui-large);
+  line-height: 1.6;
+  padding: var(--size-4-2) 0;
+}
+
+.fable-prompt-input::placeholder {
+  color: var(--text-faint);
+}
+
+.fable-suggest-list {
+  overflow-y: auto;
+  padding: var(--size-4-2);
+  scrollbar-width: thin;
+}
+
+.fable-suggest-empty {
+  padding: var(--size-4-4);
+  color: var(--text-muted);
+  text-align: center;
+  font-size: var(--font-ui-small);
+}
+
+.fable-suggest-item {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2);
+  padding: var(--size-4-2) var(--size-4-3);
+  border-radius: var(--radius-s);
+  cursor: var(--cursor);
+  color: var(--text-normal);
+  font-size: var(--font-ui-medium);
+  line-height: 1.4;
+}
+
+.fable-suggest-item.is-selected {
+  background: var(--background-modifier-active-hover);
+}
+
+.fable-suggest-item.is-header {
+  cursor: default;
+  padding: 0;
+}
+
+.fable-suggest-section {
+  padding: var(--size-4-3) var(--size-4-3) var(--size-2-2);
+  color: var(--text-faint);
+  font-size: var(--font-ui-smaller);
+  font-weight: var(--font-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.fable-suggest-icon {
+  flex: 0 0 auto;
+  color: var(--text-muted);
+}
+
+.fable-suggest-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fable-suggest-hl {
+  color: var(--text-accent);
+  font-weight: var(--font-semibold);
+}
+
+.fable-suggest-dim {
+  color: var(--text-muted);
+}
+
+.fable-suggest-sub {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-faint);
+  font-size: var(--font-ui-smaller);
+}
+
+.fable-suggest-badge {
+  flex: 0 0 auto;
+  color: var(--text-muted);
+  background: var(--background-modifier-hover);
+  border-radius: var(--radius-s);
+  padding: 1px var(--size-2-2);
+  font-size: var(--font-ui-smaller);
+  text-transform: lowercase;
+}
+
+.fable-suggest-pin {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: var(--text-faint);
+  cursor: var(--cursor-link);
+  border-radius: var(--radius-s);
+  padding: 2px;
+  opacity: 0;
+}
+
+.fable-suggest-item:hover .fable-suggest-pin,
+.fable-suggest-item.is-selected .fable-suggest-pin,
+.fable-suggest-pin.is-pinned {
+  opacity: 1;
+}
+
+.fable-suggest-pin.is-pinned {
+  color: var(--text-accent);
+}
+
+.fable-suggest-hotkey {
+  flex: 0 0 auto;
+  display: inline-flex;
+  gap: 3px;
+}
+
+.fable-kbd {
+  display: inline-block;
+  min-width: 1.1em;
+  text-align: center;
+  padding: 1px 5px;
+  border: 1px solid var(--background-modifier-border);
+  border-bottom-width: 2px;
+  border-radius: var(--radius-s);
+  background: var(--background-secondary);
+  color: var(--text-muted);
+  font-family: var(--font-interface);
+  font-size: var(--font-ui-smaller);
+  line-height: 1.4;
+}
+
+/* -- Hotkeys settings tab --------------------------------------------------- */
+
+.fable-hotkeys-tab {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4-3);
+  min-height: 0;
+}
+
+.fable-hotkeys-search {
+  width: 100%;
+  padding: var(--size-4-2) var(--size-4-3);
+  border: 1px solid var(--input-border-color);
+  border-radius: var(--input-radius);
+  background: var(--input-background);
+  color: var(--text-normal);
+  font-size: var(--font-ui-medium);
+}
+
+.fable-hotkeys-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.fable-hotkeys-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-4-2);
+  padding: var(--size-4-2) 0;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.fable-hotkeys-name {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--size-2-2);
+  color: var(--text-normal);
+  font-size: var(--font-ui-medium);
+}
+
+.fable-hotkeys-custom {
+  color: var(--text-accent);
+  font-size: 1.2em;
+  line-height: 1;
+}
+
+.fable-hotkeys-keys {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--size-4-2);
+  flex-wrap: wrap;
+}
+
+.fable-hotkeys-assigned {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.fable-hk-chip {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.fable-hotkeys-blank {
+  color: var(--text-faint);
+  font-size: var(--font-ui-small);
+  font-style: italic;
+}
+
+.fable-hotkeys-x,
+.fable-hotkeys-add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+  background: var(--interactive-normal);
+  color: var(--text-muted);
+  cursor: var(--cursor-link);
+  font-size: var(--font-ui-medium);
+  line-height: 1;
+}
+
+.fable-hotkeys-x:hover,
+.fable-hotkeys-add:hover {
+  background: var(--interactive-hover);
+  color: var(--text-normal);
+}
+
+.fable-hotkeys-reset {
+  border: none;
+  background: transparent;
+  color: var(--text-accent);
+  cursor: var(--cursor-link);
+  font-size: var(--font-ui-small);
+  padding: 2px var(--size-2-2);
+}
+
+.fable-hotkeys-capture {
+  color: var(--text-accent);
+  font-size: var(--font-ui-small);
+  font-style: italic;
+}
+
+.fable-hotkeys-conflict {
+  flex-basis: 100%;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--size-2-2);
+  margin-top: var(--size-2-2);
+  padding: var(--size-4-2) var(--size-4-3);
+  border-radius: var(--radius-s);
+  background: var(--background-modifier-error);
+  color: var(--text-normal);
+  font-size: var(--font-ui-small);
+}
+
+.fable-hotkeys-confirm,
+.fable-hotkeys-cancel {
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+  background: var(--interactive-normal);
+  color: var(--text-normal);
+  cursor: var(--cursor-link);
+  padding: 2px var(--size-4-2);
+  font-size: var(--font-ui-smaller);
+}
+
+.fable-hotkeys-confirm:hover,
+.fable-hotkeys-cancel:hover {
+  background: var(--interactive-hover);
+}

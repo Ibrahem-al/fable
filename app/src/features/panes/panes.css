@@ -1,0 +1,381 @@
+/* Sidebar panes — OWNER: W5c panes. Consumes ONLY tokens from styles/tokens.css.
+   Reuses shared chrome classes (.fable-pane-header/.fable-pane-title/
+   .fable-pane-actions/.fable-icon-btn) defined by the workspace shell. */
+
+.fable-pane {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  font-size: var(--font-ui-small);
+}
+.fable-pane-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 var(--size-4-2) var(--size-4-4);
+}
+
+.fable-pane-empty {
+  padding: var(--size-4-3) var(--size-4-3);
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+
+/* active-toggle state for the shared header icon buttons */
+.fable-icon-btn.is-active {
+  background: var(--background-modifier-active-hover);
+  color: var(--text-normal);
+}
+
+/* -- Search-within-results ------------------------------------------------- */
+
+.fable-pane-filter {
+  padding: var(--size-4-1) var(--size-4-2) var(--size-4-2);
+}
+.fable-pane-filter-input {
+  width: 100%;
+  font-size: var(--font-ui-small);
+}
+
+/* -- Dropdown (sort menus) ------------------------------------------------- */
+
+.fable-pop {
+  position: relative;
+  display: inline-flex;
+}
+.fable-pop-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  inset-inline-end: 0;
+  min-width: 210px;
+  padding: var(--size-4-1);
+  background: var(--menu-background);
+  border: 1px solid var(--menu-border-color);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-l);
+  z-index: var(--layer-menu);
+}
+.fable-pop-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2);
+  padding: var(--size-2-3) var(--size-4-2);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-s);
+  color: var(--text-normal);
+  font-size: var(--font-ui-small);
+  text-align: start;
+}
+.fable-pop-item:hover {
+  background: var(--background-modifier-hover);
+  border: none;
+}
+.fable-pop-check {
+  width: 14px;
+  display: grid;
+  place-items: center;
+  color: var(--text-accent);
+}
+
+/* -- Collapsible sections -------------------------------------------------- */
+
+.fable-pane-section {
+  margin-top: var(--size-4-1);
+}
+.fable-section-header {
+  display: flex;
+  align-items: center;
+  gap: var(--size-2-2);
+  padding: var(--size-4-1) var(--size-4-1);
+  color: var(--text-muted);
+  cursor: var(--cursor-link);
+  user-select: none;
+}
+.fable-section-header:hover {
+  color: var(--text-normal);
+}
+.fable-section-title {
+  font-size: var(--font-ui-smaller);
+  font-weight: var(--font-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  flex: 1;
+}
+.fable-section-count {
+  font-size: var(--font-ui-smaller);
+  color: var(--text-faint);
+  background: var(--background-modifier-hover);
+  border-radius: var(--radius-s);
+  padding: 0 6px;
+}
+
+/* -- Tree chevrons --------------------------------------------------------- */
+
+.fable-tree-chevron {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  color: var(--nav-collapse-icon-color);
+}
+.fable-tree-chevron.is-interactive {
+  cursor: var(--cursor-link);
+  border-radius: var(--radius-s);
+}
+.fable-tree-chevron.is-interactive:hover {
+  color: var(--text-normal);
+  background: var(--background-modifier-hover);
+}
+.fable-tree-spacer {
+  flex: none;
+  width: 16px;
+}
+
+/* -- Result groups (backlinks / outgoing) ---------------------------------- */
+
+.fable-result-groups {
+  display: flex;
+  flex-direction: column;
+}
+.fable-result-group.is-muted {
+  opacity: 0.85;
+}
+.fable-result-file {
+  display: flex;
+  align-items: center;
+  gap: var(--size-2-2);
+  padding: 3px var(--size-4-1);
+  border-radius: var(--radius-s);
+  color: var(--search-result-file-title-color);
+  cursor: var(--cursor-link);
+  user-select: none;
+}
+.fable-result-file:hover {
+  background: var(--nav-item-background-hover);
+}
+.fable-result-file-icon {
+  flex: none;
+  color: var(--text-muted);
+}
+.fable-result-file-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: var(--font-medium);
+}
+.fable-result-file-title:hover {
+  color: var(--text-accent);
+  text-decoration: underline;
+}
+.fable-result-file-meta {
+  color: var(--text-faint);
+  font-size: var(--font-ui-smaller);
+}
+.fable-result-file-count {
+  flex: none;
+  min-width: 18px;
+  text-align: center;
+  font-size: var(--font-ui-smaller);
+  color: var(--text-faint);
+  background: var(--background-modifier-hover);
+  border-radius: var(--radius-s);
+  padding: 0 5px;
+}
+
+.fable-result-rows {
+  display: flex;
+  flex-direction: column;
+  margin: 1px 0 var(--size-4-2) var(--size-4-3);
+  border-inline-start: 1px solid var(--background-modifier-border);
+  padding-inline-start: var(--size-4-2);
+}
+.fable-result-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--size-4-1);
+}
+.fable-result-hit {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  text-align: start;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-s);
+  padding: var(--size-2-2) var(--size-4-1);
+  color: var(--search-result-snippet-color);
+  line-height: var(--line-height-tight);
+}
+.fable-result-hit:hover {
+  background: var(--nav-item-background-hover);
+  border: none;
+}
+
+.fable-snippet {
+  display: flex;
+  align-items: baseline;
+  gap: var(--size-2-2);
+  min-width: 0;
+}
+.fable-snippet-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fable-snippet-match {
+  color: var(--text-normal);
+  background: var(--text-highlight-bg);
+  border-radius: 2px;
+  padding: 0 1px;
+  font-weight: var(--font-medium);
+}
+.fable-alias-arrow {
+  flex: none;
+  color: var(--text-faint);
+  transform: translateY(1px);
+}
+.fable-context-line {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--font-ui-smaller);
+}
+
+.fable-link-action {
+  flex: none;
+  align-self: center;
+  font-size: var(--font-ui-smaller);
+  padding: 1px var(--size-4-2);
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+}
+.fable-link-action:hover {
+  color: var(--text-on-accent);
+  background: var(--interactive-accent);
+  border-color: transparent;
+}
+
+/* -- Unresolved links (outgoing) ------------------------------------------- */
+
+.fable-unresolved-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2);
+  padding: 3px var(--size-4-2);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-s);
+  color: var(--link-unresolved-color);
+  text-align: start;
+}
+.fable-unresolved-row:hover {
+  background: var(--nav-item-background-hover);
+  border: none;
+  color: var(--text-accent);
+}
+.fable-unresolved-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-decoration: underline dotted;
+  text-underline-offset: 2px;
+}
+
+/* -- Tags tree ------------------------------------------------------------- */
+
+.fable-tag-tree,
+.fable-outline-tree {
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--size-4-1);
+}
+.fable-tag-row {
+  display: flex;
+  align-items: center;
+  gap: var(--size-2-2);
+  padding: 2px var(--size-4-1);
+  border-radius: var(--radius-s);
+  user-select: none;
+}
+.fable-tag-row:hover {
+  background: var(--nav-item-background-hover);
+}
+.fable-tag-name {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 1px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--nav-item-color);
+  cursor: var(--cursor-link);
+}
+.fable-tag-name:hover {
+  color: var(--tag-color);
+}
+.fable-tag-hash {
+  color: var(--text-faint);
+}
+.fable-tag-count {
+  flex: none;
+  min-width: 18px;
+  text-align: center;
+  font-size: var(--font-ui-smaller);
+  color: var(--text-faint);
+  background: var(--background-modifier-hover);
+  border-radius: var(--radius-s);
+  padding: 0 5px;
+}
+
+/* -- Outline tree ---------------------------------------------------------- */
+
+.fable-outline-row {
+  display: flex;
+  align-items: center;
+  gap: var(--size-2-2);
+  padding: 2px var(--size-4-1);
+  border-radius: var(--radius-s);
+  user-select: none;
+}
+.fable-outline-row:hover {
+  background: var(--nav-item-background-hover);
+}
+.fable-outline-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--nav-item-color);
+  cursor: var(--cursor-link);
+}
+.fable-outline-title:hover {
+  color: var(--text-normal);
+}
+.fable-outline-row.is-h1 .fable-outline-title {
+  font-weight: var(--font-semibold);
+  color: var(--text-normal);
+}
+.fable-outline-row.is-h2 .fable-outline-title {
+  font-weight: var(--font-medium);
+}
+.fable-outline-row.is-h3 .fable-outline-title,
+.fable-outline-row.is-h4 .fable-outline-title,
+.fable-outline-row.is-h5 .fable-outline-title,
+.fable-outline-row.is-h6 .fable-outline-title {
+  color: var(--text-muted);
+}

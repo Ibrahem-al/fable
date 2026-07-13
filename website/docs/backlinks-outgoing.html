@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Backlinks &amp; outgoing links: Fable Documentation</title>
+  <meta name="description" content="Linked and unlinked mentions, the Backlinks and Outgoing links panes, and how Fable derives link data from the metadata cache.">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#17171f">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add("js");
+      try {
+        var t = localStorage.getItem("fable-theme");
+        d.setAttribute("data-theme",
+          (t === "light" || t === "dark") ? t :
+          (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"));
+      } catch (e) { d.setAttribute("data-theme", "dark"); }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="../index.html" aria-label="Fable home">
+        <img src="../assets/logo.svg" alt="" width="30" height="30">
+        <span class="wordmark">Fable</span>
+        <span class="chip chip-mono" style="margin-left:2px">Docs</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../index.html#features">Features</a>
+        <a href="../index.html#compatibility">Compatibility</a>
+        <a href="../index.html#philosophy">Philosophy</a>
+        <a href="index.html" aria-current="page">Docs</a>
+      </nav>
+      <div class="nav-right">
+        <button class="icon-btn theme-toggle" data-theme-toggle type="button" aria-pressed="true" aria-label="Switch to light theme">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <a class="btn btn-primary nav-cta-desktop" href="../downloads.html">Download</a>
+        <button class="icon-btn nav-toggle" data-nav-toggle type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="../index.html#features">Features</a>
+      <a href="../index.html#compatibility">Compatibility</a>
+      <a href="../index.html#philosophy">Philosophy</a>
+      <a href="index.html">Docs</a>
+      <hr>
+      <a class="btn btn-primary btn-block" href="../downloads.html">Download for Windows</a>
+    </div>
+  </header>
+
+  <div class="docs-shell" id="main">
+    <aside class="docs-sidebar" aria-label="Documentation navigation">
+      <div class="docs-search" role="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="search" class="docs-search-input" placeholder="Search the docs" aria-label="Search the documentation" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="docs-search-listbox" aria-autocomplete="list">
+        <span class="kbd" aria-hidden="true">/</span>
+        <div class="docs-search-results" id="docs-search-listbox" role="listbox" hidden></div>
+      </div>
+      <nav class="docs-nav">
+        <div class="docs-group">
+          <div class="grp-title">Getting Started</div>
+          <a href="index.html">Get started</a>
+          <a href="introduction.html">Introduction to Fable</a>
+          <a href="create-open-vault.html">Create or open a vault</a>
+          <a href="interface-tour.html">Tour of the interface</a>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Writing &amp; Formatting</div>
+          <a href="files-folders-attachments.html">Files, folders &amp; attachments</a>
+          <a href="editing-reading-modes.html">Editing &amp; reading modes</a>
+          <a href="basic-formatting.html">Basic formatting syntax</a>
+          <a href="advanced-syntax.html">Advanced syntax</a>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Linking &amp; Organizing</div>
+          <a href="internal-links-embeds.html">Internal links &amp; embeds</a>
+          <a href="backlinks-outgoing.html" aria-current="page">Backlinks &amp; outgoing links</a>
+          <a href="tags.html">Tags</a>
+          <a href="properties.html">Properties (frontmatter)</a>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Finding &amp; Navigating</div>
+          <a href="search.html">Search</a>
+          <a href="quick-switcher-command-palette.html">Quick switcher &amp; palette</a>
+          <a href="panes-tabs-workspaces.html">Panes, tabs &amp; workspaces</a>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Views &amp; Visualization</div>
+          <a href="graph-view.html">Graph view</a>
+          <a href="canvas.html">Canvas</a>
+          <span class="soon-item">Bases <span class="chip-soon">Soon</span></span>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Capture Workflows</div>
+          <a href="daily-notes-templates.html">Daily notes &amp; templates</a>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Customization</div>
+          <a href="appearance-themes-css.html">Appearance, themes &amp; CSS</a>
+          <a href="hotkeys.html">Hotkeys</a>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Plugins &amp; Extensibility</div>
+          <a href="core-plugins.html">Core plugins</a>
+          <span class="soon-item">Community plugins &amp; security <span class="chip-soon">Soon</span></span>
+          <span class="soon-item">Developer reference <span class="chip-soon">Soon</span></span>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Services &amp; Platforms</div>
+          <span class="soon-item">Sync, Publish &amp; mobile <span class="chip-soon">Soon</span></span>
+        </div>
+        <div class="docs-group">
+          <div class="grp-title">Reference</div>
+          <a href="keyboard-shortcuts.html">Keyboard shortcuts</a>
+          <a href="file-format-reference.html">File format reference</a>
+          <span class="soon-item">Obsidian URI <span class="chip-soon">Soon</span></span>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="docs-content">
+      <article class="docs-article">
+<div class="breadcrumb"><a href="index.html">Docs</a> / Linking &amp; Organizing</div>
+<h1>Backlinks &amp; outgoing links</h1>
+<p class="doc-lead">Links point both ways. When you link to a note, that note gains a backlink to yours. Fable surfaces these connections in two panes, so you can see what references a note and what it references, without leaving the page.</p>
+
+<h2 id="two-panes">Two panes, two directions</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Pane</th><th>Shows</th><th>Usual location</th></tr></thead>
+  <tbody>
+    <tr><td><b>Backlinks</b></td><td>Notes that link <em>to</em> the current note</td><td>Right sidebar</td></tr>
+    <tr><td><b>Outgoing links</b></td><td>Links <em>from</em> the current note</td><td>Right sidebar</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="linked-unlinked">Linked and unlinked mentions</h2>
+<p>Both panes split their results into two kinds of mention.</p>
+<ul class="bullets">
+  <li><b>Linked mentions</b> are real links: another note contains an actual <code>[[link]]</code> or embed pointing at this note.</li>
+  <li><b>Unlinked mentions</b> are places where the note's name, or one of its <a class="inline-link" href="internal-links-embeds.html">aliases</a>, appears as plain text but is not yet a link.</li>
+</ul>
+<p>Unlinked mentions are the quiet superpower here. As your vault grows, notes start mentioning each other in passing. Fable spots those mentions and offers to connect them.</p>
+
+<h2 id="converting">Turning a mention into a link</h2>
+<p>Each unlinked mention has a <b>Link</b> action. Click it and Fable inserts the link in place. If the mention matched an alias rather than the exact name, Fable writes the aliased form, <code>[[Note|alias]]</code>, so your prose reads naturally while the link points at the right note.</p>
+<div class="callout">
+  <div class="co-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>A tidy habit</div>
+  <p>Open a note you have had for a while, glance at its unlinked mentions, and link the ones that belong. It is a low-effort way to weave older notes into your growing web of ideas.</p>
+</div>
+
+<h2 id="backlinks-pane">The Backlinks pane</h2>
+<p>The Backlinks pane lists every note that references the current one. A few display options keep long lists manageable:</p>
+<ul class="bullets">
+  <li><b>Collapse results</b> to see just the file names, or expand to read the surrounding context.</li>
+  <li><b>Show more context</b> to widen each snippet.</li>
+  <li><b>Change sort order</b> and <b>show a search filter</b> to narrow to what you want.</li>
+</ul>
+
+<h2 id="outgoing-pane">The Outgoing links pane</h2>
+<p>Outgoing links is the mirror image: it lists everything the current note points to, both resolved links and links to notes that do not exist yet. This is a quick way to audit a hub note or a map of content.</p>
+<ul class="bullets">
+  <li>Links inside code blocks are excluded from the Links section, since they are usually examples rather than real references.</li>
+  <li>Unlinked mentions still appear, and you can link a mention even when it sits inside a code block.</li>
+</ul>
+
+<h2 id="metadata-cache">Where the data comes from</h2>
+<p>Neither pane stores anything. Both are read from Fable's <b>metadata cache</b>, an in-memory index built from your files. As you create, edit, rename or delete notes, or as files change outside the app, Fable re-parses what changed and updates links, backlinks and mentions automatically. The same index powers <a class="inline-link" href="search.html">search</a>, the <a class="inline-link" href="graph-view.html">graph</a>, tags and the outline, which is why they always agree with each other.</p>
+<p class="table-note">Files that match your Excluded files patterns are left out of unlinked mentions and search results.</p>
+        <nav class="docs-pager" aria-label="Page navigation">
+          <a class="pager-link prev" href="internal-links-embeds.html">
+            <span class="dir">Previous</span>
+            <span class="ttl">Internal links &amp; embeds</span>
+          </a>
+          <a class="pager-link next" href="tags.html">
+            <span class="dir">Next</span>
+            <span class="ttl">Tags</span>
+          </a>
+        </nav>
+      </article>
+    </div>
+
+    <nav class="docs-toc" aria-label="On this page">
+      <div class="toc-title">On this page</div>
+      <a href="#two-panes">Two panes, two directions</a>
+      <a href="#linked-unlinked">Linked and unlinked mentions</a>
+      <a href="#converting">Turning a mention into a link</a>
+      <a href="#backlinks-pane">The Backlinks pane</a>
+      <a href="#outgoing-pane">The Outgoing links pane</a>
+      <a href="#metadata-cache">Where the data comes from</a>
+    </nav>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../index.html" aria-label="Fable home">
+            <img src="../assets/logo.svg" alt="" width="30" height="30">
+            <span class="wordmark">Fable</span>
+          </a>
+          <p>The fast, open home for linked notes. Local-first, plain Markdown, yours to keep.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="../index.html#features">Features</a>
+          <a href="../index.html#compatibility">Vault compatibility</a>
+          <a href="../downloads.html">Downloads</a>
+        </div>
+        <div class="footer-col">
+          <h4>Documentation</h4>
+          <a href="index.html">Get started</a>
+          <a href="../index.html#philosophy">Philosophy</a>
+        </div>
+        <div class="footer-col">
+          <h4>Platforms</h4>
+          <a href="../downloads.html">Windows</a>
+          <div class="soon-item">macOS <span class="chip-soon">Soon</span></div>
+          <div class="soon-item">Linux <span class="chip-soon">Soon</span></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span class="mono">&copy; <span data-year>2026</span> Fable. Local-first. Plain files. Yours.</span>
+        <span class="faint">Fable is an independent app and is not affiliated with Obsidian.md.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/site.js" defer></script>
+</body>
+</html>

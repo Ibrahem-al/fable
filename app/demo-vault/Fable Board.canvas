@@ -1,0 +1,73 @@
+{
+  "nodes": [
+    {
+      "id": "grp-waves",
+      "type": "group",
+      "x": -380,
+      "y": -220,
+      "width": 900,
+      "height": 520,
+      "label": "Build waves"
+    },
+    {
+      "id": "card-idea",
+      "type": "text",
+      "x": -340,
+      "y": -160,
+      "width": 300,
+      "height": 140,
+      "color": "6",
+      "text": "# Fable\nA fast, file-compatible knowledge base.\n\n**Files are the truth.**"
+    },
+    {
+      "id": "card-core",
+      "type": "file",
+      "x": 20,
+      "y": -180,
+      "width": 420,
+      "height": 200,
+      "file": "Getting Started.md"
+    },
+    {
+      "id": "card-kickoff",
+      "type": "file",
+      "x": 20,
+      "y": 60,
+      "width": 420,
+      "height": 200,
+      "file": "Meetings/Fable Kickoff.md",
+      "subpath": "#Decisions",
+      "color": "4"
+    },
+    {
+      "id": "card-spec",
+      "type": "link",
+      "x": -340,
+      "y": 40,
+      "width": 300,
+      "height": 220,
+      "url": "https://jsoncanvas.org",
+      "color": "5"
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-1",
+      "fromNode": "card-idea",
+      "fromSide": "right",
+      "toNode": "card-core",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "starts at"
+    },
+    {
+      "id": "edge-2",
+      "fromNode": "card-core",
+      "fromSide": "bottom",
+      "toNode": "card-kickoff",
+      "toSide": "top",
+      "color": "2",
+      "label": "decided in"
+    }
+  ]
+}

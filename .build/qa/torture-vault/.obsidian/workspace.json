@@ -1,0 +1,48 @@
+{
+  "main": {
+    "id": "root",
+    "type": "split",
+    "direction": "vertical",
+    "children": [
+      {
+        "id": "g1",
+        "type": "tabs",
+        "currentTab": 0,
+        "children": [
+          {
+            "id": "leaf1",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Basics.md",
+                "mode": "source"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "left": {
+    "id": "ls",
+    "type": "split",
+    "direction": "horizontal",
+    "width": 250,
+    "collapsed": false,
+    "children": []
+  },
+  "right": {
+    "id": "rs",
+    "type": "split",
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": false,
+    "children": []
+  },
+  "active": "leaf1",
+  "lastOpenFiles": [
+    "Basics.md"
+  ],
+  "fableUnknownWorkspaceKey": "must-survive"
+}

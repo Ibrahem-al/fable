@@ -1,0 +1,12 @@
+{
+  "accentColor": "#7c3aed",
+  "theme": "obsidian",
+  "cssTheme": "Some Theme",
+  "enabledCssSnippets": [
+    "snippet-a"
+  ],
+  "baseFontSize": 17,
+  "fableUnknownAppearanceKey": {
+    "keep": true
+  }
+}

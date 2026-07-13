@@ -1,0 +1,28 @@
+{
+  "name": "Fable",
+  "version": "1.0.0",
+  "date": "2026-07-12",
+  "artifacts": [
+    {
+      "name": "Windows installer (NSIS, x64)",
+      "kind": "installer",
+      "file": "Fable-1.0.0-x64-setup.exe",
+      "bytes": 3662476,
+      "sha256": "21ea8be97791a4886f09b669404d3249c35586fa3a7421cee8d89bf8dc9c988e"
+    },
+    {
+      "name": "Windows portable (zip, x64)",
+      "kind": "portable",
+      "file": "Fable-1.0.0-x64-portable.zip",
+      "bytes": 4389932,
+      "sha256": "b98cb7823018001e9fc24da587e14bc909e0b9018077f269c33ce767d1525735"
+    },
+    {
+      "name": "Web app (self-hosted zip)",
+      "kind": "web",
+      "file": "fable-web-1.0.0.zip",
+      "bytes": 1434160,
+      "sha256": "1c3e2144e639e8e9b948a696739a260df07d6f4b77d5ad86696eb342b38562b1"
+    }
+  ]
+}

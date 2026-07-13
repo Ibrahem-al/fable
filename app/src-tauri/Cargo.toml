@@ -1,0 +1,39 @@
+# Fable desktop shell — CONFIG-ONLY SCAFFOLD, OWNER: W7 packaging.
+# Never compiled before W7: `npm run dev` / `npm run build` do not touch this
+# tree. W7 verifies versions against crates.io, adds icons (bundle.active),
+# implements the notify-based vault watcher + list_vault command promised by
+# src/core/vault/tauri-adapter.ts, then runs `npm run tauri:build` (script to
+# be added by W7 along with the @tauri-apps/cli devDependency).
+
+[package]
+name = "fable"
+version = "1.0.0"
+description = "Fable — a fast, file-format-compatible knowledge base"
+edition = "2021"
+rust-version = "1.77"
+
+[lib]
+name = "fable_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["protocol-asset"] }
+tauri-plugin-fs = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-shell = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# W7: vault watcher (debounced FS events over a Tauri channel)
+notify = "6"
+notify-debouncer-full = "0.3"
+# W7: OS trash support for VaultAdapter.trashSystem
+trash = "5"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true

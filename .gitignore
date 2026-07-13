@@ -1,0 +1,9 @@
+node_modules/
+app/dist/
+app/dist-web/
+app/.tmp-dist*/
+.playwright-mcp/
+app/src-tauri/target/
+Thumbs.db
+Desktop.ini
+*.log

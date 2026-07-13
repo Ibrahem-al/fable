@@ -1,0 +1,76 @@
+{
+  "nodes": [
+    {
+      "id": "text1",
+      "type": "text",
+      "x": -300,
+      "y": -160,
+      "width": 250,
+      "height": 120,
+      "color": "4",
+      "text": "# Idea\nSpatial **notes**. [[Basics]]",
+      "customNodeKey": "keepme"
+    },
+    {
+      "id": "file1",
+      "type": "file",
+      "x": 60,
+      "y": -160,
+      "width": 400,
+      "height": 300,
+      "file": "Basics.md",
+      "subpath": "#Emphasis",
+      "color": "#8844ff"
+    },
+    {
+      "id": "link1",
+      "type": "link",
+      "x": 60,
+      "y": 200,
+      "width": 400,
+      "height": 300,
+      "url": "https://jsoncanvas.org",
+      "unknownLinkFlag": true
+    },
+    {
+      "id": "grp1",
+      "type": "group",
+      "x": -360,
+      "y": -240,
+      "width": 900,
+      "height": 760,
+      "label": "Phase 1",
+      "background": "Attachments/fable-logo.svg",
+      "backgroundStyle": "cover",
+      "color": "6"
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge1",
+      "fromNode": "text1",
+      "fromSide": "right",
+      "toNode": "file1",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "color": "2",
+      "label": "supports",
+      "customEdgeKey": 42
+    },
+    {
+      "id": "edge2",
+      "fromNode": "file1",
+      "toNode": "link1",
+      "fromEnd": "arrow",
+      "toEnd": "none",
+      "color": "#00ff00"
+    }
+  ],
+  "metadataVersion": 1,
+  "customTopLevel": {
+    "nested": {
+      "deep": true
+    },
+    "note": "unknown top-level object preserved"
+  }
+}

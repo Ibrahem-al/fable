@@ -1,0 +1,14 @@
+filters:
+  and:
+    - file.hasTag("basics")
+formulas:
+  upper_title: 'title.upper()'
+properties:
+  status:
+    displayName: Status
+views:
+  - type: table
+    name: All
+    order:
+      - file.name
+      - title
